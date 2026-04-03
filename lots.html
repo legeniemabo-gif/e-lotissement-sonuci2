@@ -3,216 +3,127 @@
 <head>
   <meta charset="UTF-8"/>
   <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
-  <title>SONICI NIGER — Nos Lots</title>
+  <title>Nos Lots — Mon Terrain</title>
   <link rel="stylesheet" href="style.css"/>
   <style>
-    .page-hero {
-      background: linear-gradient(135deg, var(--navy-pale) 0%, var(--navy-light) 100%);
-      padding: 60px 5vw 50px; text-align: center;
-      border-bottom: 1px solid var(--border);
-    }
-    .page-hero-inner { max-width: 700px; margin: 0 auto; }
-    .breadcrumb { font-size: .82rem; color: var(--gray); margin-bottom: 1rem; }
-    .breadcrumb a { color: var(--navy); text-decoration: none; }
-    .breadcrumb a:hover { text-decoration: underline; }
-    .filter-bar { display: flex; gap: 10px; flex-wrap: wrap; margin-bottom: 2.5rem; }
-    .filter-btn {
-      padding: .5rem 1.1rem; border-radius: 20px; font-size: .85rem; font-weight: 500;
-      border: 1.5px solid var(--border); background: white; color: var(--gray);
-      cursor: pointer; transition: all .2s; font-family: 'Outfit', sans-serif;
-    }
-    .filter-btn.active, .filter-btn:hover { background: var(--navy); color: white; border-color: var(--navy); }
-    .section { padding: 60px 5vw; }
-    .section-inner { max-width: 1200px; margin: 0 auto; }
-    .lots-grid-6 { display: grid; grid-template-columns: repeat(3, 1fr); gap: 1.5rem; }
+    .page-hero { background: linear-gradient(135deg,#1B5E20,#2E7D32); padding: 3.5rem 2rem; color: white; text-align: center; }
+    .page-hero h1 { font-size: clamp(1.8rem,4vw,3rem); font-weight: 900; margin-bottom: .5rem; }
+    .page-hero p { opacity: .85; font-size: 16px; }
 
-    /* Modal */
-    .modal-overlay {
-      display: none; position: fixed; inset: 0;
-      background: rgba(0,0,0,.45); z-index: 2000;
-      align-items: center; justify-content: center; padding: 20px;
-    }
-    .modal-overlay.open { display: flex; }
-    .modal {
-      background: white; border-radius: 16px; max-width: 720px; width: 100%;
-      max-height: 90vh; overflow-y: auto;
-      animation: modalIn .25s ease;
-    }
-    @keyframes modalIn { from{opacity:0;transform:scale(.97)} to{opacity:1;transform:scale(1)} }
-    .modal-header {
-      display: flex; justify-content: space-between; align-items: center;
-      padding: 1.5rem 2rem; border-bottom: 1px solid var(--border);
-    }
-    .modal-header h2 { font-family: 'Cormorant Garamond', serif; font-size: 1.5rem; font-weight: 700; }
-    .modal-close {
-      width: 32px; height: 32px; border-radius: 6px; border: 1px solid var(--border);
-      background: white; cursor: pointer; font-size: 1rem; display: flex; align-items: center; justify-content: center;
-    }
-    .modal-close:hover { background: var(--gray-light); }
-    .modal-body { padding: 2rem; }
-    .modal-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 2rem; }
-    .modal-img {
-      height: 200px; border-radius: 10px;
-      display: flex; align-items: center; justify-content: center; font-size: 4rem;
-      margin-bottom: 1rem;
-    }
-    .modal-img.res { background: linear-gradient(135deg,#e8eef8,#b0cce8); }
-    .modal-img.com { background: linear-gradient(135deg,#fdf6dc,#f0dfa0); }
-    .modal-img.agr { background: linear-gradient(135deg,#edf5e8,#c8e4be); }
-    .spec-list { list-style: none; }
-    .spec-list li {
-      display: flex; justify-content: space-between;
-      padding: .6rem 0; border-bottom: 1px solid var(--border);
-      font-size: .88rem;
-    }
-    .spec-list li:last-child { border-bottom: none; }
-    .spec-list li span:first-child { color: var(--gray); }
-    .spec-list li span:last-child { font-weight: 600; }
-    .price-box {
-      background: var(--navy-light); border-radius: 10px;
-      padding: 1.2rem; text-align: center; margin-top: 1.2rem;
-    }
-    .price-big { font-family: 'Cormorant Garamond', serif; font-size: 2rem; font-weight: 700; color: var(--navy); }
-    .price-sub { font-size: .82rem; color: var(--gray); margin-top: .2rem; }
-    @media (max-width:768px) {
-      .lots-grid-6 { grid-template-columns: 1fr 1fr; }
-      .modal-grid { grid-template-columns: 1fr; }
-    }
-    @media (max-width:480px) { .lots-grid-6 { grid-template-columns: 1fr; } }
+    .filters-bar { display: flex; gap: .75rem; flex-wrap: wrap; align-items: center; padding: 1.25rem 2rem; background: var(--blanc); border-bottom: 1.5px solid var(--gris); position: sticky; top: 64px; z-index: 50; }
+    .filter-btn { padding: 7px 18px; border-radius: 30px; border: 1.5px solid var(--gris); background: var(--gris-clair); font-size: 13px; font-weight: 700; cursor: pointer; font-family: 'Outfit',sans-serif; transition: all .2s; color: var(--texte2); }
+    .filter-btn.active, .filter-btn:hover { background: var(--vert); color: white; border-color: var(--vert); }
+    .filter-btn.orange.active, .filter-btn.orange:hover { background: var(--orange); border-color: var(--orange); }
+    .filter-select { padding: 7px 14px; border-radius: 30px; border: 1.5px solid var(--gris); background: var(--gris-clair); font-size: 13px; font-family: 'Outfit',sans-serif; cursor: pointer; color: var(--texte2); margin-left: auto; }
+
+    .lots-container { max-width: 1100px; margin: 0 auto; padding: 2.5rem 2rem; }
+    .lots-count { font-size: 14px; color: var(--texte2); margin-bottom: 1.5rem; font-weight: 600; }
+    .lots-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(300px,1fr)); gap: 1.5rem; }
+
+    .lot-card { border-radius: var(--radius-lg); overflow: hidden; border: 1.5px solid var(--gris); transition: all .25s; background: var(--blanc); }
+    .lot-card:hover { transform: translateY(-4px); box-shadow: var(--shadow-lg); border-color: var(--vert-clair); }
+    .lot-img { height: 140px; display: flex; align-items: center; justify-content: center; font-size: 3rem; }
+    .lot-img.resid { background: linear-gradient(135deg,#E8F5E9,#C8E6C9); }
+    .lot-img.comm  { background: linear-gradient(135deg,#FFF3E0,#FFE0B2); }
+    .lot-img.agri  { background: linear-gradient(135deg,#F1F8E9,#DCEDC8); }
+    .lot-body { padding: 1.25rem; }
+    .lot-header { display: flex; justify-content: space-between; align-items: flex-start; margin-bottom: .75rem; }
+    .lot-name { font-size: 16px; font-weight: 800; }
+    .lot-meta { display: flex; gap: .75rem; flex-wrap: wrap; font-size: 13px; color: var(--texte2); margin-bottom: 1rem; }
+    .lot-prix { font-size: 20px; font-weight: 900; color: var(--vert); }
+    .lot-mensualite { font-size: 12px; color: var(--texte3); margin-top: 2px; }
+    .lot-actions { display: flex; gap: .75rem; margin-top: 1.2rem; }
+    .lot-actions a { flex: 1; text-align: center; padding: 9px; border-radius: var(--radius); font-size: 13px; font-weight: 700; cursor: pointer; font-family: 'Outfit',sans-serif; transition: all .2s; }
+    .btn-acq { background: var(--vert); color: white; }
+    .btn-acq:hover { background: var(--vert-fonce); }
+    .btn-res { background: var(--orange-pale); color: var(--orange); border: 1.5px solid var(--orange); }
+    .btn-res:hover { background: var(--orange); color: white; }
   </style>
 </head>
 <body>
-<nav class="navbar">
-  <a class="logo" href="index.html"><div class="logo-mark">S</div><div class="logo-text">SONICI <span>NIGER</span></div></a>
-  <ul class="nav-menu">
-    <li><a href="index.html">Accueil</a></li>
-    <li><a href="lots.html" class="active">Nos Lots</a></li>
-    <li><a href="about.html">À propos</a></li>
-    <li><a href="galerie.html">Galerie</a></li>
-    <li><a href="temoignages.html">Témoignages</a></li>
-    <li><a href="contact.html">Contact</a></li>
-  </ul>
-  <div class="nav-actions">
-    <a href="dashboard.html" class="btn-ghost">📊 Tableau de bord</a>
-    <a href="paiement.html" class="btn-solid">Acheter un lot</a>
-  </div>
-</nav>
+<div id="nav-placeholder" data-page="lots.html"></div>
 
-<div class="page-content">
-  <div class="page-hero">
-    <div class="page-hero-inner">
-      <div class="breadcrumb"><a href="index.html">Accueil</a> / Nos Lots</div>
-      <span class="section-label">Catalogue complet</span>
-      <h1 class="section-title">Nos lots disponibles</h1>
-      <p class="section-sub" style="margin:0 auto;">Découvrez notre sélection de lots fonciers certifiés dans toutes les régions du Niger.</p>
-    </div>
-  </div>
-
-  <section class="section">
-    <div class="section-inner">
-      <div class="filter-bar">
-        <button class="filter-btn active" onclick="filterLots(this,'tous')">Tous les lots</button>
-        <button class="filter-btn" onclick="filterLots(this,'res')">🏠 Résidentiel</button>
-        <button class="filter-btn" onclick="filterLots(this,'com')">🏢 Commercial</button>
-        <button class="filter-btn" onclick="filterLots(this,'agr')">🌾 Agricole</button>
-      </div>
-      <div class="lots-grid-6" id="lots-grid">
-        <div class="lot-card" data-type="res" onclick="openModal('res','Lot Résidentiel Premium','Niamey Nord','300','850 000','Résidentiel','12')">
-          <div class="lc-image res"><span>🏠</span><span class="lc-badge popular">Populaire</span></div>
-          <div class="lc-body"><div class="lc-type">Résidentiel</div><div class="lc-name">Lot Résidentiel Premium</div><div class="lc-specs"><span class="lc-spec">📐 300 m²</span><span class="lc-spec">📍 Niamey Nord</span></div><div class="lc-price-row"><div class="lc-price">850 000 <span>FCFA</span></div><span class="btn-card">Voir détails</span></div></div>
-        </div>
-        <div class="lot-card" data-type="res" onclick="openModal('res','Lot Résidentiel Standard','Niamey Sud','250','650 000','Résidentiel','10')">
-          <div class="lc-image res"><span>🏡</span></div>
-          <div class="lc-body"><div class="lc-type">Résidentiel</div><div class="lc-name">Lot Résidentiel Standard</div><div class="lc-specs"><span class="lc-spec">📐 250 m²</span><span class="lc-spec">📍 Niamey Sud</span></div><div class="lc-price-row"><div class="lc-price">650 000 <span>FCFA</span></div><span class="btn-card">Voir détails</span></div></div>
-        </div>
-        <div class="lot-card" data-type="res" onclick="openModal('res','Lot Résidentiel Maradi','Maradi Ville','280','720 000','Résidentiel','12')">
-          <div class="lc-image res"><span>🏘️</span><span class="lc-badge new">Nouveau</span></div>
-          <div class="lc-body"><div class="lc-type">Résidentiel</div><div class="lc-name">Lot Résidentiel Maradi</div><div class="lc-specs"><span class="lc-spec">📐 280 m²</span><span class="lc-spec">📍 Maradi</span></div><div class="lc-price-row"><div class="lc-price">720 000 <span>FCFA</span></div><span class="btn-card">Voir détails</span></div></div>
-        </div>
-        <div class="lot-card" data-type="com" onclick="openModal('com','Lot Commercial Centre','Niamey Centre','500','1 200 000','Commercial','18')">
-          <div class="lc-image com"><span>🏢</span><span class="lc-badge popular">Populaire</span></div>
-          <div class="lc-body"><div class="lc-type">Commercial</div><div class="lc-name">Lot Commercial Centre</div><div class="lc-specs"><span class="lc-spec">📐 500 m²</span><span class="lc-spec">📍 Niamey Centre</span></div><div class="lc-price-row"><div class="lc-price">1 200 000 <span>FCFA</span></div><span class="btn-card">Voir détails</span></div></div>
-        </div>
-        <div class="lot-card" data-type="com" onclick="openModal('com','Lot Commercial Zinder','Zone Marché Zinder','600','1 450 000','Commercial','24')">
-          <div class="lc-image com"><span>🏬</span></div>
-          <div class="lc-body"><div class="lc-type">Commercial</div><div class="lc-name">Lot Commercial Zinder</div><div class="lc-specs"><span class="lc-spec">📐 600 m²</span><span class="lc-spec">📍 Zinder</span></div><div class="lc-price-row"><div class="lc-price">1 450 000 <span>FCFA</span></div><span class="btn-card">Voir détails</span></div></div>
-        </div>
-        <div class="lot-card" data-type="agr" onclick="openModal('agr','Lot Agricole Tahoua','Périmètre irrigué Tahoua','1000','450 000','Agricole','24')">
-          <div class="lc-image agr"><span>🌾</span></div>
-          <div class="lc-body"><div class="lc-type">Agricole</div><div class="lc-name">Lot Agricole Tahoua</div><div class="lc-specs"><span class="lc-spec">📐 1 000 m²</span><span class="lc-spec">📍 Tahoua</span></div><div class="lc-price-row"><div class="lc-price">450 000 <span>FCFA</span></div><span class="btn-card">Voir détails</span></div></div>
-        </div>
-      </div>
-    </div>
-  </section>
-
-  <!-- Modal détail lot -->
-  <div class="modal-overlay" id="modal" onclick="closeModal(event)">
-    <div class="modal">
-      <div class="modal-header">
-        <h2 id="m-title">—</h2>
-        <button class="modal-close" onclick="closeModalBtn()">✕</button>
-      </div>
-      <div class="modal-body">
-        <div class="modal-grid">
-          <div>
-            <div class="modal-img res" id="m-img">🏠</div>
-            <ul class="spec-list">
-              <li><span>Type</span><span id="m-type">—</span></li>
-              <li><span>Localisation</span><span id="m-loc">—</span></li>
-              <li><span>Superficie</span><span id="m-surf">—</span></li>
-              <li><span>Paiement max</span><span id="m-pay">—</span></li>
-              <li><span>Titre foncier</span><span>✓ Sécurisé</span></li>
-              <li><span>Eau & Électricité</span><span>✓ Disponibles</span></li>
-            </ul>
-          </div>
-          <div>
-            <h3 style="font-family:'Cormorant Garamond',serif;font-size:1.2rem;font-weight:700;margin-bottom:1rem;">Description</h3>
-            <p style="font-size:.9rem;color:var(--gray);line-height:1.7;margin-bottom:1rem;">Ce lot est situé dans une zone bien desservie avec accès aux réseaux d'eau potable, d'électricité et aux voies de communication.</p>
-            <p style="font-size:.9rem;color:var(--gray);line-height:1.7;">Le titre foncier est sécurisé et délivré par les services compétents de l'État du Niger en partenariat avec la SONICI.</p>
-            <div class="price-box">
-              <div class="price-big" id="m-price">—</div>
-              <div class="price-sub">Paiement intégral ou mensualités</div>
-              <a href="paiement.html" class="btn-primary" style="display:flex;justify-content:center;margin-top:1rem;">Procéder à l'achat →</a>
-            </div>
-          </div>
-        </div>
-      </div>
-    </div>
-  </div>
-
-  <footer>
-    <div class="footer-grid">
-      <div class="footer-brand"><div class="fb-logo">SONICI <span>NIGER</span></div><p>Votre partenaire foncier de confiance depuis 2002.</p></div>
-      <div class="footer-col"><h4>Navigation</h4><ul><li><a href="index.html">Accueil</a></li><li><a href="lots.html">Nos lots</a></li><li><a href="about.html">À propos</a></li><li><a href="contact.html">Contact</a></li></ul></div>
-      <div class="footer-col"><h4>Lots</h4><ul><li><a href="lots.html">Résidentiels</a></li><li><a href="lots.html">Commerciaux</a></li><li><a href="lots.html">Agricoles</a></li></ul></div>
-      <div class="footer-col"><h4>Contact</h4><ul><li><a href="tel:+22720000000">+227 20 XX XX XX</a></li><li><a href="mailto:contact@sonici-niger.ne">contact@sonici-niger.ne</a></li></ul></div>
-    </div>
-    <div class="footer-bottom"><span>© 2025 SONICI NIGER</span><div class="fb-links"><a href="#">CGV</a><a href="#">Confidentialité</a></div></div>
-  </footer>
+<div class="page-hero">
+  <div class="section-tag" style="background:rgba(255,255,255,.15);color:white;border:1px solid rgba(255,255,255,.3)">Catalogue complet</div>
+  <h1>Nos lots disponibles</h1>
+  <p>265 parcelles dans différentes catégories et surfaces</p>
 </div>
 
+<div class="filters-bar">
+  <button class="filter-btn active" onclick="setFilter('tous',this)">Tous</button>
+  <button class="filter-btn" onclick="setFilter('résidentiel',this)">Résidentiel</button>
+  <button class="filter-btn" onclick="setFilter('commercial',this)">Commercial</button>
+  <button class="filter-btn" onclick="setFilter('agricole',this)">Agricole</button>
+  <button class="filter-btn orange" onclick="setFilter('disponible',this)">Disponibles</button>
+  <select class="filter-select" onchange="setSort(this.value)">
+    <option value="prix-asc">Prix croissant</option>
+    <option value="prix-desc">Prix décroissant</option>
+    <option value="surface">Surface</option>
+  </select>
+</div>
+
+<div class="lots-container">
+  <div class="lots-count" id="lots-count">Affichage de 9 lots</div>
+  <div class="lots-grid" id="lots-grid"></div>
+</div>
+
+<div id="footer-placeholder"></div>
+<script src="shared.js"></script>
 <script>
-function filterLots(btn, type) {
+const LOTS_DATA = [
+  {id:'A01',type:'résidentiel',nom:'Lot Résidentiel A01',surface:300,zone:'Zone Nord',prix:500000,status:'disponible'},
+  {id:'A02',type:'résidentiel',nom:'Lot Résidentiel A02',surface:300,zone:'Zone Nord',prix:500000,status:'vendu'},
+  {id:'A03',type:'résidentiel',nom:'Lot Résidentiel A03',surface:300,zone:'Zone Nord',prix:500000,status:'disponible'},
+  {id:'B01',type:'commercial',nom:'Lot Commercial B01',surface:400,zone:'Zone Centre',prix:700000,status:'réservé'},
+  {id:'B02',type:'commercial',nom:'Lot Commercial B02',surface:400,zone:'Zone Centre',prix:700000,status:'disponible'},
+  {id:'B03',type:'commercial',nom:'Lot Commercial B03',surface:500,zone:'Zone Centre',prix:900000,status:'disponible'},
+  {id:'C01',type:'agricole',nom:'Lot Agricole C01',surface:250,zone:'Zone Sud',prix:400000,status:'disponible'},
+  {id:'C02',type:'agricole',nom:'Lot Agricole C02',surface:400,zone:'Zone Sud',prix:700000,status:'vendu'},
+  {id:'D01',type:'résidentiel',nom:'Lot Résidentiel D01',surface:200,zone:'Zone Est',prix:350000,status:'disponible'},
+  {id:'D02',type:'commercial',nom:'Lot Commercial D02',surface:500,zone:'Zone Est',prix:900000,status:'réservé'},
+  {id:'E01',type:'agricole',nom:'Lot Agricole E01',surface:170,zone:'Zone Ouest',prix:300000,status:'disponible'},
+  {id:'E02',type:'résidentiel',nom:'Lot Résidentiel E02',surface:400,zone:'Zone Ouest',prix:700000,status:'disponible'},
+];
+
+let currentFilter = 'tous';
+let currentSort = 'prix-asc';
+
+const ICONS = { résidentiel:'🏠', commercial:'🏢', agricole:'🌾' };
+const STATUS_LABEL = { disponible:'Disponible', réservé:'Réservé', vendu:'Vendu' };
+const STATUS_CLASS = { disponible:'badge-vert', réservé:'badge-orange', vendu:'badge-rouge' };
+
+function renderLots() {
+  let data = [...LOTS_DATA];
+  if(currentFilter !== 'tous' && currentFilter !== 'disponible') data = data.filter(l => l.type === currentFilter);
+  if(currentFilter === 'disponible') data = data.filter(l => l.status === 'disponible');
+  if(currentSort === 'prix-asc') data.sort((a,b) => a.prix - b.prix);
+  if(currentSort === 'prix-desc') data.sort((a,b) => b.prix - a.prix);
+  if(currentSort === 'surface') data.sort((a,b) => b.surface - a.surface);
+  document.getElementById('lots-count').textContent = `Affichage de ${data.length} lot${data.length > 1 ? 's' : ''}`;
+  document.getElementById('lots-grid').innerHTML = data.map(lot => `
+    <div class="lot-card">
+      <div class="lot-img ${lot.type}">${ICONS[lot.type]}</div>
+      <div class="lot-body">
+        <div class="lot-header">
+          <div class="lot-name">${lot.nom}</div>
+          <span class="badge ${STATUS_CLASS[lot.status]}">${STATUS_LABEL[lot.status]}</span>
+        </div>
+        <div class="lot-meta"><span>📐 ${lot.surface} m²</span><span>📍 ${lot.zone}</span><span>🏷️ Ilot ${lot.id.charAt(0)}</span></div>
+        <div class="lot-prix">${lot.prix.toLocaleString()} FCFA</div>
+        <div class="lot-mensualite">Soit ${Math.round(lot.prix/24).toLocaleString()} FCFA/mois sur 24 mois</div>
+        ${lot.status === 'disponible' ? `<div class="lot-actions"><a href="paiement.html" class="btn-acq">Acquérir</a><a href="paiement.html" class="btn-res">Réserver</a></div>` : `<div class="lot-actions"><a href="carte.html" class="btn-res" style="flex:1">Voir sur la carte</a></div>`}
+      </div>
+    </div>`).join('');
+}
+
+function setFilter(f, el) {
+  currentFilter = f;
   document.querySelectorAll('.filter-btn').forEach(b => b.classList.remove('active'));
-  btn.classList.add('active');
-  document.querySelectorAll('.lot-card').forEach(c => {
-    c.style.display = (type === 'tous' || c.dataset.type === type) ? 'block' : 'none';
-  });
+  el.classList.add('active');
+  renderLots();
 }
-function openModal(type, name, loc, surf, price, typeName, pay) {
-  document.getElementById('m-title').textContent = name;
-  document.getElementById('m-type').textContent = typeName;
-  document.getElementById('m-loc').textContent = loc;
-  document.getElementById('m-surf').textContent = surf + ' m²';
-  document.getElementById('m-pay').textContent = pay + ' mois';
-  document.getElementById('m-price').textContent = price + ' FCFA';
-  const img = document.getElementById('m-img');
-  img.className = 'modal-img ' + type;
-  img.textContent = type === 'res' ? '🏠' : type === 'com' ? '🏢' : '🌾';
-  document.getElementById('modal').classList.add('open');
-}
-function closeModal(e) { if (e.target === document.getElementById('modal')) closeModalBtn(); }
-function closeModalBtn() { document.getElementById('modal').classList.remove('open'); }
+function setSort(v) { currentSort = v; renderLots(); }
+renderLots();
 </script>
 </body>
 </html>

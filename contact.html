@@ -3,122 +3,126 @@
 <head>
   <meta charset="UTF-8"/>
   <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
-  <title>SONICI NIGER — Contact</title>
+  <title>Contact — Mon Terrain</title>
   <link rel="stylesheet" href="style.css"/>
   <style>
-    .page-hero { background:linear-gradient(135deg,var(--navy-pale),var(--navy-light)); padding:60px 5vw 50px; text-align:center; border-bottom:1px solid var(--border); }
-    .breadcrumb { font-size:.82rem; color:var(--gray); margin-bottom:.8rem; }
-    .breadcrumb a { color:var(--navy); text-decoration:none; }
-    .contact-layout { display:grid; grid-template-columns:380px 1fr; gap:3rem; align-items:start; max-width:1200px; margin:0 auto; padding:60px 5vw; }
-    .contact-sidebar h2 { font-family:'Cormorant Garamond',serif; font-size:1.8rem; font-weight:700; margin-bottom:.6rem; }
-    .contact-sidebar > p { font-size:.95rem; color:var(--gray); line-height:1.7; margin-bottom:2rem; }
-    .ci-list { display:flex; flex-direction:column; gap:1rem; margin-bottom:2rem; }
-    .ci { display:flex; gap:.9rem; align-items:flex-start; }
-    .ci-icon { width:40px; height:40px; background:var(--navy-light); border-radius:8px; display:flex; align-items:center; justify-content:center; font-size:1rem; flex-shrink:0; }
-    .ci-lbl { font-size:.75rem; font-weight:600; color:var(--navy); text-transform:uppercase; letter-spacing:.5px; }
-    .ci-val { font-size:.88rem; color:var(--black); font-weight:500; margin-top:.1rem; }
-    .ci-sub { font-size:.78rem; color:var(--gray); }
-    .offices-grid { display:grid; grid-template-columns:1fr 1fr; gap:.75rem; }
-    .office-card { background:var(--gray-light); border-radius:8px; padding:.9rem; }
-    .office-city { font-weight:700; font-size:.88rem; color:var(--black); margin-bottom:.2rem; }
-    .office-addr { font-size:.78rem; color:var(--gray); line-height:1.5; }
-    .contact-form-card { background:white; border:1px solid var(--border); border-radius:var(--radius); padding:2.5rem; }
-    .contact-form-card h3 { font-family:'Cormorant Garamond',serif; font-size:1.4rem; font-weight:700; margin-bottom:.4rem; }
-    .contact-form-card > p { font-size:.88rem; color:var(--gray); margin-bottom:1.8rem; }
-    .btn-submit { width:100%; padding:.9rem; background:var(--navy); color:white; border:none; border-radius:8px; font-family:'Outfit',sans-serif; font-size:.95rem; font-weight:600; cursor:pointer; transition:all .2s; }
-    .btn-submit:hover { background:var(--navy-deep); }
-    .success-msg { display:none; background:var(--navy-light); border:1px solid var(--navy); border-radius:8px; padding:1rem 1.2rem; margin-top:1rem; font-size:.9rem; color:var(--navy); font-weight:500; text-align:center; }
-    .success-msg.show { display:block; }
-    @media(max-width:900px){ .contact-layout{ grid-template-columns:1fr; } }
-    @media(max-width:480px){ .offices-grid{ grid-template-columns:1fr; } }
+    .page-hero { background: linear-gradient(135deg,#1B5E20,#2E7D32); padding: 4rem 2rem; color: white; text-align: center; }
+    .page-hero h1 { font-size: clamp(2rem,4vw,3rem); font-weight: 900; margin-bottom: .75rem; }
+    .page-hero p { opacity: .85; font-size: 16px; }
+
+    .contact-layout { max-width: 1000px; margin: 0 auto; padding: 3.5rem 2rem; display: grid; grid-template-columns: 1fr 400px; gap: 3rem; align-items: start; }
+
+    .contact-infos { }
+    .contact-info-card { display: flex; gap: 1rem; align-items: flex-start; padding: 1.25rem; background: var(--gris-clair); border-radius: var(--radius-lg); margin-bottom: 1rem; }
+    .contact-icon { width: 44px; height: 44px; border-radius: 10px; background: var(--vert-pale); color: var(--vert); font-size: 1.3rem; display: flex; align-items: center; justify-content: center; flex-shrink: 0; }
+    .contact-info-body h4 { font-size: 14px; font-weight: 800; margin-bottom: 3px; }
+    .contact-info-body p, .contact-info-body a { font-size: 14px; color: var(--texte2); line-height: 1.6; }
+    .contact-info-body a:hover { color: var(--vert); }
+
+    .horaires { background: var(--vert-pale); border: 1.5px solid var(--vert); border-radius: var(--radius-lg); padding: 1.25rem; margin-top: 1.5rem; }
+    .horaires h4 { font-size: 14px; font-weight: 800; color: var(--vert); margin-bottom: .75rem; }
+    .horaire-row { display: flex; justify-content: space-between; font-size: 14px; padding: 5px 0; border-bottom: 1px solid rgba(46,125,50,.1); }
+    .horaire-row:last-child { border-bottom: none; }
+
+    .contact-form-panel { background: var(--blanc); border: 1.5px solid var(--gris); border-radius: var(--radius-lg); padding: 2rem; }
+    .contact-form-panel h3 { font-size: 18px; font-weight: 800; margin-bottom: 1.5rem; }
+
+    .success-msg { display: none; text-align: center; padding: 2rem; }
+    .success-msg .icon { font-size: 3rem; margin-bottom: 1rem; }
+    .success-msg h4 { font-size: 18px; font-weight: 800; color: var(--vert); }
+    .success-msg p { color: var(--texte2); margin-top: .5rem; }
+
+    @media(max-width:768px){ .contact-layout { grid-template-columns: 1fr; } }
   </style>
 </head>
 <body>
-<nav class="navbar">
-  <a class="logo" href="index.html"><div class="logo-mark">S</div><div class="logo-text">SONICI <span>NIGER</span></div></a>
-  <ul class="nav-menu">
-    <li><a href="index.html">Accueil</a></li>
-    <li><a href="lots.html">Nos Lots</a></li>
-    <li><a href="about.html">À propos</a></li>
-    <li><a href="galerie.html">Galerie</a></li>
-    <li><a href="temoignages.html">Témoignages</a></li>
-    <li><a href="contact.html" class="active">Contact</a></li>
-  </ul>
-  <div class="nav-actions">
-    <a href="dashboard.html" class="btn-ghost">📊 Tableau de bord</a>
-    <a href="paiement.html" class="btn-solid">Acheter un lot</a>
-  </div>
-</nav>
+<div id="nav-placeholder" data-page="contact.html"></div>
 
-<div class="page-content">
-  <div class="page-hero">
-    <div class="breadcrumb"><a href="index.html">Accueil</a> / Contact</div>
-    <span class="section-label">Nous joindre</span>
-    <h1 class="section-title">Contactez-nous</h1>
-    <p class="section-sub" style="margin:0 auto;">Notre équipe est disponible pour répondre à toutes vos questions.</p>
-  </div>
+<div class="page-hero">
+  <div class="section-tag" style="background:rgba(255,255,255,.15);color:white;border:1px solid rgba(255,255,255,.3)">Support & Contact</div>
+  <h1>Nous contacter</h1>
+  <p>Notre équipe est disponible pour répondre à toutes vos questions</p>
+</div>
 
-  <div class="contact-layout">
-    <div class="contact-sidebar">
-      <h2>Parlons de votre projet</h2>
-      <p>Notre équipe est disponible pour vous accompagner dans votre acquisition foncière, du choix du lot jusqu'à l'obtention du titre.</p>
-      <div class="ci-list">
-        <div class="ci"><div class="ci-icon">📍</div><div><div class="ci-lbl">Siège social</div><div class="ci-val">Boulevard de la République</div><div class="ci-sub">Niamey, Niger</div></div></div>
-        <div class="ci"><div class="ci-icon">📞</div><div><div class="ci-lbl">Téléphone</div><div class="ci-val">+227 20 XX XX XX</div><div class="ci-sub">Lun–Ven 8h–17h</div></div></div>
-        <div class="ci"><div class="ci-icon">✉️</div><div><div class="ci-lbl">Email</div><div class="ci-val">contact@sonici-niger.ne</div><div class="ci-sub">Réponse sous 24h</div></div></div>
-        <div class="ci"><div class="ci-icon">🕐</div><div><div class="ci-lbl">Horaires</div><div class="ci-val">Lun–Ven : 8h–17h</div><div class="ci-sub">Sam : 9h–13h</div></div></div>
+<div class="contact-layout">
+  <!-- INFOS -->
+  <div class="contact-infos">
+    <div class="section-tag">Coordonnées</div>
+    <h2 class="section-title" style="margin-bottom:1.5rem">Parlons de votre projet</h2>
+
+    <div class="contact-info-card">
+      <div class="contact-icon">📍</div>
+      <div class="contact-info-body">
+        <h4>Adresse</h4>
+        <p>Boulevard Principal, Dosso<br>Niger</p>
       </div>
-      <div class="section-label" style="margin-bottom:.8rem;">Nos agences régionales</div>
-      <div class="offices-grid">
-        <div class="office-card"><div class="office-city">Niamey</div><div class="office-addr">Bd de la République</div></div>
-        <div class="office-card"><div class="office-city">Zinder</div><div class="office-addr">Quartier Zengou</div></div>
-        <div class="office-card"><div class="office-city">Maradi</div><div class="office-addr">Avenue Birni</div></div>
-        <div class="office-card"><div class="office-city">Tahoua</div><div class="office-addr">Rue du Commerce</div></div>
-        <div class="office-card"><div class="office-city">Agadez</div><div class="office-addr">Place de la Mairie</div></div>
-        <div class="office-card"><div class="office-city">Dosso</div><div class="office-addr">Carrefour central</div></div>
+    </div>
+    <div class="contact-info-card">
+      <div class="contact-icon">📞</div>
+      <div class="contact-info-body">
+        <h4>Téléphone</h4>
+        <a href="tel:+22720000000">+227 20 XX XX XX</a><br>
+        <a href="tel:+22799000000">+227 99 XX XX XX</a>
+      </div>
+    </div>
+    <div class="contact-info-card">
+      <div class="contact-icon">✉️</div>
+      <div class="contact-info-body">
+        <h4>Email</h4>
+        <a href="mailto:contact@monterrain.ne">contact@monterrain.ne</a><br>
+        <a href="mailto:support@monterrain.ne">support@monterrain.ne</a>
+      </div>
+    </div>
+    <div class="contact-info-card">
+      <div class="contact-icon">📱</div>
+      <div class="contact-info-body">
+        <h4>WhatsApp</h4>
+        <a href="#">+227 XX XX XX XX</a>
       </div>
     </div>
 
-    <div class="contact-form-card">
-      <h3>Envoyez-nous un message</h3>
-      <p>Décrivez votre projet et nous vous recontacterons rapidement.</p>
-      <div class="form-row">
-        <div class="form-group"><label>Prénom *</label><input type="text" placeholder="Votre prénom"/></div>
-        <div class="form-group"><label>Nom *</label><input type="text" placeholder="Votre nom"/></div>
-      </div>
-      <div class="form-row">
-        <div class="form-group"><label>Email *</label><input type="email" placeholder="votre@email.com"/></div>
-        <div class="form-group"><label>Téléphone</label><input type="tel" placeholder="+227 XX XX XX XX"/></div>
-      </div>
-      <div class="form-group"><label>Sujet</label>
+    <div class="horaires">
+      <h4>🕐 Horaires d'ouverture</h4>
+      <div class="horaire-row"><span>Lundi – Vendredi</span><span style="font-weight:700">08h00 – 17h00</span></div>
+      <div class="horaire-row"><span>Samedi</span><span style="font-weight:700">09h00 – 13h00</span></div>
+      <div class="horaire-row"><span>Dimanche</span><span style="color:var(--texte3)">Fermé</span></div>
+    </div>
+  </div>
+
+  <!-- FORMULAIRE -->
+  <div class="contact-form-panel">
+    <h3>Envoyer un message</h3>
+    <div id="contact-form">
+      <div class="form-group"><label>Nom complet *</label><input type="text" placeholder="Votre nom"/></div>
+      <div class="form-group"><label>Email *</label><input type="email" placeholder="email@exemple.com"/></div>
+      <div class="form-group"><label>Téléphone</label><input type="tel" placeholder="+227 XX XX XX XX"/></div>
+      <div class="form-group">
+        <label>Sujet *</label>
         <select>
-          <option>Demande d'information sur un lot</option>
-          <option>Question sur le paiement</option>
-          <option>Problème avec mon dossier</option>
+          <option>Renseignement sur un lot</option>
+          <option>Suivi de dossier</option>
+          <option>Problème technique</option>
+          <option>Paiement et facturation</option>
           <option>Autre</option>
         </select>
       </div>
-      <div class="form-group"><label>Message *</label><textarea placeholder="Décrivez votre projet ou posez vos questions..."></textarea></div>
-      <button class="btn-submit" onclick="sendMsg()">Envoyer le message →</button>
-      <div class="success-msg" id="success-msg">✅ Votre message a bien été envoyé ! Nous vous répondrons sous 24h.</div>
+      <div class="form-group"><label>Message *</label><textarea placeholder="Décrivez votre demande..."></textarea></div>
+      <button class="btn btn-vert" style="width:100%;justify-content:center;padding:13px" onclick="sendMessage()">Envoyer le message →</button>
+    </div>
+    <div class="success-msg" id="success-msg">
+      <div class="icon">✅</div>
+      <h4>Message envoyé !</h4>
+      <p>Nous vous répondrons dans les 24 heures ouvrées.</p>
     </div>
   </div>
-
-  <footer>
-    <div class="footer-grid">
-      <div class="footer-brand"><div class="fb-logo">SONICI <span>NIGER</span></div><p>Disponibles pour vous accompagner dans votre projet foncier.</p></div>
-      <div class="footer-col"><h4>Navigation</h4><ul><li><a href="index.html">Accueil</a></li><li><a href="lots.html">Nos lots</a></li><li><a href="about.html">À propos</a></li><li><a href="galerie.html">Galerie</a></li></ul></div>
-      <div class="footer-col"><h4>Services</h4><ul><li><a href="paiement.html">Achat en ligne</a></li><li><a href="temoignages.html">FAQ</a></li></ul></div>
-      <div class="footer-col"><h4>Urgence</h4><ul><li><a href="tel:+22720000000">+227 20 XX XX XX</a></li><li><a href="mailto:contact@sonici-niger.ne">contact@sonici-niger.ne</a></li></ul></div>
-    </div>
-    <div class="footer-bottom"><span>© 2025 SONICI NIGER</span><div class="fb-links"><a href="#">CGV</a><a href="#">Confidentialité</a></div></div>
-  </footer>
 </div>
+
+<div id="footer-placeholder"></div>
+<script src="shared.js"></script>
 <script>
-function sendMsg() {
-  const msg = document.getElementById('success-msg');
-  msg.classList.add('show');
-  setTimeout(() => msg.classList.remove('show'), 5000);
+function sendMessage(){
+  document.getElementById('contact-form').style.display='none';
+  document.getElementById('success-msg').style.display='block';
 }
 </script>
 </body>

@@ -1,0 +1,213 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Carte Interactive — Mon Terrain</title>
+  <link rel="stylesheet" href="style.css"/>
+  <style>
+    body { overflow: hidden; height: 100vh; display: flex; flex-direction: column; }
+    #nav-placeholder { flex-shrink: 0; }
+    .carte-layout { display: flex; flex: 1; overflow: hidden; }
+
+    /* SIDEBAR */
+    .sidebar { width: 300px; flex-shrink: 0; background: var(--blanc); border-right: 1.5px solid var(--gris); display: flex; flex-direction: column; overflow: hidden; }
+    .sidebar-header { padding: 1.25rem; border-bottom: 1px solid var(--gris); }
+    .sidebar-header h3 { font-size: 16px; font-weight: 800; margin-bottom: .25rem; }
+    .sidebar-header p { font-size: 12px; color: var(--texte3); }
+
+    .stats-mini { display: grid; grid-template-columns: repeat(3,1fr); gap: .5rem; padding: .75rem 1.25rem; border-bottom: 1px solid var(--gris); }
+    .stat-mini { text-align: center; padding: .5rem; border-radius: 8px; }
+    .stat-mini.dispo { background: var(--vert-pale); }
+    .stat-mini.res { background: var(--orange-pale); }
+    .stat-mini.vendu { background: #FFEBEE; }
+    .stat-mini-n { font-size: 18px; font-weight: 900; }
+    .stat-mini.dispo .stat-mini-n { color: var(--vert); }
+    .stat-mini.res .stat-mini-n { color: var(--orange); }
+    .stat-mini.vendu .stat-mini-n { color: #C62828; }
+    .stat-mini-l { font-size: 10px; color: var(--texte3); font-weight: 600; }
+
+    .legend { padding: .75rem 1.25rem; border-bottom: 1px solid var(--gris); }
+    .legend-item { display: flex; align-items: center; gap: 8px; font-size: 13px; font-weight: 600; padding: 4px 0; cursor: pointer; }
+    .legend-dot { width: 14px; height: 14px; border-radius: 3px; flex-shrink: 0; }
+    .legend-item input[type=checkbox] { accent-color: var(--vert); width: 15px; height: 15px; cursor: pointer; }
+
+    .lot-detail { flex: 1; overflow-y: auto; padding: 1.25rem; display: none; }
+    .lot-detail.show { display: block; }
+    .lot-detail h4 { font-size: 17px; font-weight: 900; margin-bottom: 1rem; }
+    .detail-row { display: flex; justify-content: space-between; padding: 8px 0; border-bottom: 1px solid #f5f5f5; font-size: 14px; }
+    .detail-row .lbl { color: var(--texte3); }
+    .detail-row .val { font-weight: 700; }
+    .sidebar-empty { flex: 1; display: flex; flex-direction: column; align-items: center; justify-content: center; color: var(--texte3); font-size: 14px; text-align: center; padding: 2rem; gap: .5rem; }
+    .sidebar-empty .icon { font-size: 2.5rem; opacity: .4; }
+
+    /* MAP */
+    #map-wrap { flex: 1; overflow: auto; background: #dde8dd; padding: 1rem; }
+    svg#lot-svg { display: block; margin: 0 auto; width: 100%; max-width: 900px; border-radius: 10px; }
+
+    /* LOT DETAIL ACTIONS */
+    .detail-actions { margin-top: 1.25rem; display: flex; flex-direction: column; gap: .75rem; }
+    .detail-actions a { display: block; text-align: center; padding: 11px; border-radius: var(--radius); font-size: 14px; font-weight: 700; cursor: pointer; font-family: 'Outfit',sans-serif; transition: all .2s; }
+
+    /* TOOLTIP */
+    #tooltip { position: fixed; background: white; border-radius: 10px; padding: .7rem 1rem; box-shadow: 0 4px 20px rgba(0,0,0,.18); font-size: 13px; pointer-events: none; z-index: 200; display: none; min-width: 160px; border-left: 4px solid #ccc; }
+    #tooltip .t-id { font-weight: 800; font-size: 15px; }
+    #tooltip .t-surf { color: #777; font-size: 12px; }
+    #tooltip .t-prix { font-weight: 700; color: var(--vert); margin-top: 4px; }
+    #tooltip .t-stat { font-size: 11px; font-weight: 700; padding: 2px 10px; border-radius: 20px; display: inline-block; margin-top: 5px; }
+
+    @media(max-width:600px){ .sidebar { width: 100%; height: 220px; flex-shrink: 0; } .carte-layout { flex-direction: column; } }
+  </style>
+</head>
+<body>
+<div id="nav-placeholder" data-page="carte.html"></div>
+
+<div class="carte-layout">
+  <!-- SIDEBAR -->
+  <div class="sidebar">
+    <div class="sidebar-header">
+      <h3>Carte des lots</h3>
+      <p>Cliquez sur un lot pour les détails</p>
+    </div>
+    <div class="stats-mini">
+      <div class="stat-mini dispo"><div class="stat-mini-n" id="cnt-d">-</div><div class="stat-mini-l">Disponibles</div></div>
+      <div class="stat-mini res"><div class="stat-mini-n" id="cnt-r">-</div><div class="stat-mini-l">Réservés</div></div>
+      <div class="stat-mini vendu"><div class="stat-mini-n" id="cnt-v">-</div><div class="stat-mini-l">Vendus</div></div>
+    </div>
+    <div class="legend">
+      <label class="legend-item"><input type="checkbox" checked onchange="toggleFilter('disponible',this)"><div class="legend-dot" style="background:#2E7D32"></div>Disponible</label>
+      <label class="legend-item"><input type="checkbox" checked onchange="toggleFilter('réservé',this)"><div class="legend-dot" style="background:#E65100"></div>Réservé</label>
+      <label class="legend-item"><input type="checkbox" checked onchange="toggleFilter('vendu',this)"><div class="legend-dot" style="background:#C62828"></div>Vendu</label>
+    </div>
+    <div id="lot-detail" class="lot-detail"></div>
+    <div id="sidebar-empty" class="sidebar-empty">
+      <div class="icon">🗺️</div>
+      <p>Sélectionnez un lot<br>sur la carte</p>
+    </div>
+  </div>
+
+  <!-- MAP -->
+  <div id="map-wrap">
+    <svg id="lot-svg" viewBox="0 0 900 780" xmlns="http://www.w3.org/2000/svg">
+      <rect width="900" height="780" fill="#cdd8c8" rx="6"/>
+      <polygon points="160,0 210,0 900,560 900,620 840,620 90,40 90,0" fill="#b8a882" opacity="0.9"/>
+      <rect x="90" y="560" width="700" height="16" fill="#b8a882" opacity="0.8"/>
+      <rect x="90" y="40" width="14" height="540" fill="#b8a882" opacity="0.8"/>
+      <rect x="104" y="130" width="200" height="10" fill="#c4b48e" opacity="0.7"/>
+      <rect x="104" y="220" width="200" height="10" fill="#c4b48e" opacity="0.7"/>
+      <rect x="104" y="310" width="200" height="10" fill="#c4b48e" opacity="0.7"/>
+      <rect x="104" y="400" width="200" height="10" fill="#c4b48e" opacity="0.7"/>
+      <rect x="104" y="490" width="200" height="10" fill="#c4b48e" opacity="0.7"/>
+      <rect x="155" y="40" width="10" height="530" fill="#c4b48e" opacity="0.7"/>
+      <rect x="210" y="40" width="10" height="530" fill="#c4b48e" opacity="0.7"/>
+      <rect x="265" y="40" width="10" height="530" fill="#c4b48e" opacity="0.7"/>
+      <rect x="310" y="140" width="14" height="420" fill="#c4b48e" opacity="0.7"/>
+      <rect x="370" y="120" width="14" height="440" fill="#c4b48e" opacity="0.7"/>
+      <rect x="430" y="100" width="14" height="460" fill="#c4b48e" opacity="0.7"/>
+      <rect x="490" y="80" width="14" height="480" fill="#c4b48e" opacity="0.7"/>
+      <rect x="550" y="60" width="14" height="500" fill="#c4b48e" opacity="0.7"/>
+      <rect x="610" y="40" width="14" height="520" fill="#c4b48e" opacity="0.7"/>
+      <rect x="670" y="20" width="14" height="540" fill="#c4b48e" opacity="0.7"/>
+      <rect x="730" y="0" width="14" height="560" fill="#c4b48e" opacity="0.7"/>
+      <rect x="290" y="160" width="600" height="10" fill="#c4b48e" opacity="0.7"/>
+      <rect x="270" y="250" width="620" height="10" fill="#c4b48e" opacity="0.7"/>
+      <rect x="250" y="340" width="640" height="10" fill="#c4b48e" opacity="0.7"/>
+      <rect x="230" y="430" width="660" height="10" fill="#c4b48e" opacity="0.7"/>
+      <rect x="210" y="500" width="560" height="10" fill="#c4b48e" opacity="0.7"/>
+      <rect x="470" y="340" width="120" height="80" fill="#B3E5FC" stroke="#0288D1" stroke-width="2" rx="4"/>
+      <text x="530" y="385" text-anchor="middle" font-size="12" font-weight="700" fill="#01579B" font-family="Outfit,sans-serif">ÉCOLE</text>
+      <rect x="700" y="460" width="100" height="70" fill="#FCE4EC" stroke="#C2185B" stroke-width="2" rx="4"/>
+      <text x="750" y="500" text-anchor="middle" font-size="11" font-weight="700" fill="#880E4F" font-family="Outfit,sans-serif">SANTÉ</text>
+      <g transform="translate(855,55)">
+        <circle r="26" fill="white" fill-opacity="0.85"/>
+        <text x="0" y="-9" text-anchor="middle" font-size="13" font-weight="800" fill="#2E7D32" font-family="Outfit,sans-serif">N</text>
+        <polygon points="0,-5 3,7 0,5 -3,7" fill="#2E7D32"/>
+      </g>
+      <rect x="20" y="740" width="100" height="6" fill="#333" rx="2"/>
+      <rect x="20" y="740" width="50" height="6" fill="#888" rx="2"/>
+      <text x="20" y="758" font-size="10" fill="#444" font-family="Outfit,sans-serif">0</text>
+      <text x="65" y="758" font-size="10" fill="#444" font-family="Outfit,sans-serif">125m</text>
+      <text x="110" y="758" font-size="10" fill="#444" font-family="Outfit,sans-serif">250m</text>
+      <text x="20" y="770" font-size="9" fill="#666" font-family="Outfit,sans-serif">Échelle 1/2500</text>
+      <g id="parcelles-layer"></g>
+    </svg>
+  </div>
+</div>
+
+<div id="tooltip">
+  <div class="t-id" id="t-id"></div>
+  <div class="t-surf" id="t-surf"></div>
+  <div class="t-prix" id="t-prix"></div>
+  <span class="t-stat" id="t-stat"></span>
+</div>
+
+<script src="shared.js"></script>
+<script>
+const C={disponible:{fill:'#E8F5E9',stroke:'#2E7D32',text:'#1B5E20'},réservé:{fill:'#FFF3E0',stroke:'#E65100',text:'#BF360C'},vendu:{fill:'#FFEBEE',stroke:'#C62828',text:'#B71C1C'}};
+const LABELS={disponible:'Disponible',réservé:'Réservé',vendu:'Vendu'};
+const PRIX={170:300000,200:350000,250:400000,300:500000,400:700000,500:900000};
+let lots=[],filters={disponible:true,réservé:true,vendu:true},selectedLot=null;
+
+function randStatus(){const r=Math.random();if(r<0.48)return'disponible';if(r<0.72)return'vendu';return'réservé';}
+function buildIlotA(){const cols=[105,160,215,270],rows=[42,132,222,312,402,492],W=44,H=84;let n=1;for(let r=0;r<rows.length;r++)for(let c=0;c<cols.length;c++){lots.push({id:'A'+String(n).padStart(2,'0'),ilot:'A',surf:300,x:cols[c],y:rows[r],w:W,h:H,status:randStatus()});n++;}}
+function buildDiagIlots(){[{name:'B',x0:300,y0:55,cols:3,rows:4,w:52,h:78,surf:400},{name:'C',x0:310,y0:255,cols:3,rows:3,w:52,h:82,surf:400},{name:'D',x0:460,y0:35,cols:3,rows:4,w:52,h:78,surf:400},{name:'E',x0:470,y0:255,cols:3,rows:3,w:52,h:82,surf:400},{name:'F',x0:620,y0:15,cols:2,rows:4,w:52,h:78,surf:400},{name:'G',x0:630,y0:255,cols:2,rows:3,w:52,h:82,surf:400},{name:'H',x0:760,y0:0,cols:1,rows:4,w:52,h:78,surf:400}].forEach(il=>{let n=1;for(let r=0;r<il.rows;r++)for(let c=0;c<il.cols;c++){const px=il.x0+c*(il.w+12),py=il.y0+r*(il.h+12);if(px+il.w>460&&px<600&&py+il.h>335&&py<430){n++;continue;}if(px+il.w>695&&px<810&&py+il.h>455&&py<540){n++;continue;}if(px+il.w>900||py+il.h>770){n++;continue;}lots.push({id:il.name+String(n).padStart(2,'0'),ilot:il.name,surf:il.surf,x:px,y:py,w:il.w,h:il.h,status:randStatus()});n++;}});}
+function buildExtra(){[{name:'I',x0:110,y0:580,cols:5,rows:3,w:46,h:58,surf:300},{name:'J',x0:360,y0:575,cols:4,rows:3,w:46,h:58,surf:400},{name:'K',x0:560,y0:580,cols:3,rows:2,w:50,h:58,surf:400}].forEach(il=>{let n=1;for(let r=0;r<il.rows;r++)for(let c=0;c<il.cols;c++){const px=il.x0+c*(il.w+10),py=il.y0+r*(il.h+10);if(px+il.w>900||py+il.h>740){n++;continue;}lots.push({id:il.name+String(n).padStart(2,'0'),ilot:il.name,surf:il.surf,x:px,y:py,w:il.w,h:il.h,status:randStatus()});n++;}});}
+buildIlotA();buildDiagIlots();buildExtra();
+
+const layer=document.getElementById('parcelles-layer'),tip=document.getElementById('tooltip');
+
+function renderLots(){
+  layer.innerHTML='';let td=0,tr=0,tv=0;
+  lots.forEach(lot=>{
+    if(lot.status==='disponible')td++;else if(lot.status==='réservé')tr++;else tv++;
+    if(!filters[lot.status])return;
+    const g=document.createElementNS('http://www.w3.org/2000/svg','g');
+    g.style.cursor='pointer';
+    const isSelected=selectedLot&&selectedLot.id===lot.id;
+    const rect=document.createElementNS('http://www.w3.org/2000/svg','rect');
+    rect.setAttribute('x',lot.x);rect.setAttribute('y',lot.y);rect.setAttribute('width',lot.w);rect.setAttribute('height',lot.h);rect.setAttribute('rx','2');
+    rect.setAttribute('fill',C[lot.status].fill);rect.setAttribute('stroke',isSelected?'#FFD600':C[lot.status].stroke);rect.setAttribute('stroke-width',isSelected?'3':'1.2');
+    const txt=document.createElementNS('http://www.w3.org/2000/svg','text');
+    txt.setAttribute('x',lot.x+lot.w/2);txt.setAttribute('y',lot.y+lot.h/2+4);txt.setAttribute('text-anchor','middle');txt.setAttribute('font-size','8');txt.setAttribute('font-weight','700');txt.setAttribute('fill',C[lot.status].text);txt.setAttribute('font-family','Outfit,sans-serif');
+    txt.textContent=lot.id;
+    g.appendChild(rect);g.appendChild(txt);
+    g.addEventListener('mousemove',e=>{
+      document.getElementById('t-id').textContent='Lot '+lot.id;
+      document.getElementById('t-surf').textContent='Surface : '+lot.surf+' m²  ·  Ilot '+lot.ilot;
+      document.getElementById('t-prix').textContent='Prix : '+PRIX[lot.surf].toLocaleString()+' FCFA';
+      const s=document.getElementById('t-stat');s.textContent=LABELS[lot.status];s.style.background=C[lot.status].fill;s.style.color=C[lot.status].text;
+      tip.style.borderLeftColor=C[lot.status].stroke;tip.style.display='block';tip.style.left=(e.clientX+14)+'px';tip.style.top=(e.clientY-10)+'px';
+    });
+    g.addEventListener('mouseleave',()=>{tip.style.display='none';});
+    g.addEventListener('click',()=>{selectedLot=lot;showDetail(lot);renderLots();});
+    layer.appendChild(g);
+  });
+  document.getElementById('cnt-d').textContent=td;document.getElementById('cnt-r').textContent=tr;document.getElementById('cnt-v').textContent=tv;
+}
+
+function showDetail(lot){
+  document.getElementById('sidebar-empty').style.display='none';
+  const STATUS_BG={disponible:'var(--vert-pale)',réservé:'var(--orange-pale)',vendu:'#FFEBEE'};
+  const STATUS_COLOR={disponible:'var(--vert)',réservé:'var(--orange)',vendu:'#C62828'};
+  const actions=lot.status==='disponible'
+    ?`<a href="paiement.html" style="background:var(--vert);color:white;padding:11px;border-radius:var(--radius);font-weight:700;font-size:14px;display:block;text-align:center">Acquérir ce lot</a>
+       <a href="paiement.html" style="background:var(--orange-pale);color:var(--orange);border:1.5px solid var(--orange);padding:10px;border-radius:var(--radius);font-weight:700;font-size:13px;display:block;text-align:center">Réserver (acompte 10%)</a>`
+    :`<a href="lots.html" style="background:var(--gris-clair);color:var(--texte2);padding:10px;border-radius:var(--radius);font-weight:700;font-size:13px;display:block;text-align:center">Voir d'autres lots disponibles</a>`;
+  document.getElementById('lot-detail').innerHTML=`
+    <h4>Lot ${lot.id}</h4>
+    <div class="detail-row"><span class="lbl">Numéro</span><span class="val">${lot.id}</span></div>
+    <div class="detail-row"><span class="lbl">Ilot</span><span class="val">Ilot ${lot.ilot}</span></div>
+    <div class="detail-row"><span class="lbl">Surface</span><span class="val">${lot.surf} m²</span></div>
+    <div class="detail-row"><span class="lbl">Prix</span><span class="val" style="color:var(--vert)">${PRIX[lot.surf].toLocaleString()} FCFA</span></div>
+    <div class="detail-row"><span class="lbl">Mensualité</span><span class="val">${Math.round(PRIX[lot.surf]/24).toLocaleString()} FCFA/24 mois</span></div>
+    <div class="detail-row"><span class="lbl">Statut</span><span class="val"><span style="background:${STATUS_BG[lot.status]};color:${STATUS_COLOR[lot.status]};padding:2px 10px;border-radius:20px;font-size:12px">${LABELS[lot.status]}</span></span></div>
+    <div class="detail-actions">${actions}</div>`;
+  document.getElementById('lot-detail').classList.add('show');
+}
+
+function toggleFilter(status,el){filters[status]=el.checked;renderLots();}
+renderLots();
+const LABELS2={disponible:'Disponible',réservé:'Réservé',vendu:'Vendu'};
+</script>
+</body>
+</html>

@@ -3,202 +3,236 @@
 <head>
   <meta charset="UTF-8"/>
   <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
-  <title>SONICI NIGER — Paiement</title>
+  <title>Acheter un lot — Mon Terrain</title>
   <link rel="stylesheet" href="style.css"/>
   <style>
-    .page-hero { background: linear-gradient(135deg,var(--navy-pale),var(--navy-light)); padding:50px 5vw 40px; border-bottom:1px solid var(--border); }
-    .breadcrumb { font-size:.82rem; color:var(--gray); margin-bottom:.8rem; }
-    .breadcrumb a { color:var(--navy); text-decoration:none; }
-    .pay-layout { display:grid; grid-template-columns:1fr 380px; gap:2.5rem; align-items:start; max-width:1200px; margin:0 auto; padding:50px 5vw; }
-    .psteps { display:flex; margin-bottom:2rem; }
-    .pstep { flex:1; text-align:center; padding:.8rem; font-size:.82rem; font-weight:600; border:1.5px solid var(--border); background:white; color:var(--gray); cursor:pointer; transition:all .2s; }
-    .pstep:first-child { border-radius:8px 0 0 8px; }
-    .pstep:last-child { border-radius:0 8px 8px 0; }
-    .pstep.done { background:var(--navy-light); color:var(--navy); border-color:var(--navy); }
-    .pstep.active { background:var(--navy); color:white; border-color:var(--navy); }
-    .pstep-n { display:block; font-size:.7rem; opacity:.7; margin-bottom:2px; }
-    .pay-methods { display:grid; grid-template-columns:1fr 1fr; gap:.75rem; margin-bottom:1rem; }
-    .pay-method { border:1.5px solid var(--border); border-radius:8px; padding:.9rem; cursor:pointer; transition:all .2s; text-align:center; }
-    .pay-method:hover, .pay-method.selected { border-color:var(--navy); background:var(--navy-light); }
-    .pm-icon { font-size:1.6rem; margin-bottom:.3rem; }
-    .pm-name { font-size:.82rem; font-weight:600; color:var(--black); }
-    .order-summary { background:var(--gray-light); border-radius:var(--radius); padding:1.8rem; position:sticky; top:88px; }
-    .os-title { font-family:'Cormorant Garamond',serif; font-size:1.15rem; font-weight:700; margin-bottom:1.5rem; }
-    .os-lot { background:white; border-radius:8px; padding:1rem; display:flex; gap:.75rem; align-items:center; margin-bottom:1.2rem; }
-    .os-icon { width:46px; height:46px; border-radius:8px; background:var(--navy-light); display:flex; align-items:center; justify-content:center; font-size:1.4rem; flex-shrink:0; }
-    .os-name { font-weight:600; font-size:.9rem; }
-    .os-sub { font-size:.78rem; color:var(--gray); }
-    .os-line { display:flex; justify-content:space-between; font-size:.88rem; margin-bottom:.55rem; }
-    .os-line .label { color:var(--gray); }
-    .os-total { display:flex; justify-content:space-between; font-weight:700; padding-top:.8rem; border-top:2px solid var(--border); margin-top:.5rem; }
-    .os-total-val { font-family:'Cormorant Garamond',serif; font-size:1.4rem; color:var(--navy); }
-    .sec-badges { display:flex; gap:.5rem; flex-wrap:wrap; margin-top:1.2rem; }
-    .sec-badge { background:white; border:1px solid var(--border); border-radius:6px; padding:.3rem .65rem; font-size:.72rem; color:var(--gray); }
-    .btn-submit { width:100%; padding:.9rem; background:var(--navy); color:white; border:none; border-radius:8px; font-family:'Outfit',sans-serif; font-size:.95rem; font-weight:600; cursor:pointer; transition:all .2s; }
-    .btn-submit:hover { background:var(--navy-deep); }
-    .confirm-box { text-align:center; padding:3rem 2rem; background:white; border:1px solid var(--border); border-radius:var(--radius); display:none; }
-    .confirm-icon { width:70px; height:70px; background:var(--navy-light); border-radius:50%; display:flex; align-items:center; justify-content:center; margin:0 auto 1.5rem; font-size:2rem; }
-    @media(max-width:900px){ .pay-layout{ grid-template-columns:1fr; } }
-    @media(max-width:480px){ .pay-methods{ grid-template-columns:1fr; } }
+    .page-hero { background: linear-gradient(135deg,#E65100,#FF6F00); padding: 3rem 2rem; color: white; text-align: center; }
+    .page-hero h1 { font-size: clamp(1.8rem,4vw,2.8rem); font-weight: 900; margin-bottom: .5rem; }
+    .page-hero p { opacity: .85; font-size: 16px; }
+
+    .paiement-layout { max-width: 1000px; margin: 0 auto; padding: 3rem 2rem; display: grid; grid-template-columns: 1fr 340px; gap: 2rem; }
+
+    /* STEPS NAV */
+    .steps-nav { display: flex; align-items: center; gap: 0; margin-bottom: 2.5rem; }
+    .step-nav-item { display: flex; align-items: center; gap: .5rem; font-size: 14px; font-weight: 700; color: var(--texte3); }
+    .step-nav-item.active { color: var(--vert); }
+    .step-nav-item.done { color: var(--vert); opacity: .6; }
+    .step-nav-num { width: 30px; height: 30px; border-radius: 50%; background: var(--gris); display: flex; align-items: center; justify-content: center; font-size: 13px; font-weight: 800; color: var(--texte3); flex-shrink: 0; transition: all .3s; }
+    .step-nav-item.active .step-nav-num { background: var(--vert); color: white; }
+    .step-nav-item.done .step-nav-num { background: var(--vert-pale); color: var(--vert); }
+    .step-sep { flex: 1; height: 2px; background: var(--gris); margin: 0 .5rem; max-width: 60px; }
+
+    /* FORM PANEL */
+    .form-panel { background: var(--blanc); border: 1.5px solid var(--gris); border-radius: var(--radius-lg); padding: 2rem; }
+    .form-panel h3 { font-size: 18px; font-weight: 800; margin-bottom: 1.5rem; padding-bottom: 1rem; border-bottom: 1.5px solid var(--gris); }
+    .form-grid-2 { display: grid; grid-template-columns: 1fr 1fr; gap: 1rem; }
+
+    /* MODES PAIEMENT */
+    .modes-grid { display: grid; grid-template-columns: repeat(2,1fr); gap: .75rem; margin-bottom: 1.25rem; }
+    .mode-btn { padding: .75rem; border: 1.5px solid var(--gris); border-radius: var(--radius); background: var(--gris-clair); text-align: center; cursor: pointer; transition: all .2s; font-family: 'Outfit',sans-serif; }
+    .mode-btn:hover, .mode-btn.active { border-color: var(--vert); background: var(--vert-pale); }
+    .mode-icon { font-size: 1.5rem; display: block; margin-bottom: 4px; }
+    .mode-label { font-size: 12px; font-weight: 700; color: var(--texte2); }
+
+    .modalite-grid { display: grid; grid-template-columns: repeat(2,1fr); gap: .75rem; margin-bottom: 1.25rem; }
+    .modal-btn { padding: .6rem .75rem; border: 1.5px solid var(--gris); border-radius: var(--radius); background: var(--gris-clair); cursor: pointer; font-size: 13px; font-weight: 700; color: var(--texte2); text-align: center; transition: all .2s; }
+    .modal-btn:hover, .modal-btn.active { border-color: var(--orange); background: var(--orange-pale); color: var(--orange); }
+
+    .btn-block { display: block; width: 100%; text-align: center; }
+    .nav-btns { display: flex; gap: 1rem; margin-top: 1.5rem; }
+
+    /* RECAP */
+    .recap { background: var(--gris-clair); border: 1.5px solid var(--gris); border-radius: var(--radius-lg); padding: 1.5rem; position: sticky; top: 80px; }
+    .recap h3 { font-size: 16px; font-weight: 800; margin-bottom: 1.25rem; }
+    .recap-lot { display: flex; gap: 1rem; align-items: center; padding-bottom: 1rem; border-bottom: 1.5px solid var(--gris); margin-bottom: 1rem; }
+    .recap-icon { width: 48px; height: 48px; background: var(--vert-pale); border-radius: 10px; display: flex; align-items: center; justify-content: center; font-size: 1.5rem; }
+    .recap-lot-name { font-size: 14px; font-weight: 800; }
+    .recap-lot-meta { font-size: 12px; color: var(--texte3); margin-top: 2px; }
+    .recap-line { display: flex; justify-content: space-between; font-size: 14px; padding: 5px 0; }
+    .recap-line .recap-lbl { color: var(--texte2); }
+    .recap-line .recap-val { font-weight: 600; }
+    .recap-total { display: flex; justify-content: space-between; font-size: 17px; font-weight: 900; padding: 1rem 0 0; border-top: 1.5px solid var(--gris); margin-top: .5rem; }
+    .recap-total .recap-val { color: var(--vert); }
+    .securite-badges { display: flex; gap: .75rem; margin-top: 1.25rem; flex-wrap: wrap; }
+    .sec-badge { font-size: 11px; color: var(--texte3); display: flex; align-items: center; gap: 4px; }
+
+    /* STEP PANELS */
+    .step-panel { display: none; }
+    .step-panel.active { display: block; }
+
+    /* CONFIRMATION */
+    .confirm-box { text-align: center; padding: 2.5rem 2rem; }
+    .confirm-icon { font-size: 4rem; margin-bottom: 1rem; }
+    .confirm-box h3 { font-size: 22px; font-weight: 900; color: var(--vert); margin-bottom: .5rem; }
+    .confirm-box p { color: var(--texte2); margin-bottom: 1.5rem; }
+    .ref-box { background: var(--vert-pale); border: 1.5px solid var(--vert); border-radius: var(--radius); padding: 1rem; margin: 1.25rem 0; }
+    .ref-label { font-size: 12px; color: var(--texte3); }
+    .ref-num { font-size: 20px; font-weight: 900; color: var(--vert); letter-spacing: 2px; }
+
+    @media(max-width:768px){
+      .paiement-layout { grid-template-columns: 1fr; }
+      .recap { position: static; }
+      .form-grid-2 { grid-template-columns: 1fr; }
+    }
   </style>
 </head>
 <body>
-<nav class="navbar">
-  <a class="logo" href="index.html"><div class="logo-mark">S</div><div class="logo-text">SONICI <span>NIGER</span></div></a>
-  <ul class="nav-menu">
-    <li><a href="index.html">Accueil</a></li>
-    <li><a href="lots.html">Nos Lots</a></li>
-    <li><a href="about.html">À propos</a></li>
-    <li><a href="galerie.html">Galerie</a></li>
-    <li><a href="temoignages.html">Témoignages</a></li>
-    <li><a href="contact.html">Contact</a></li>
-  </ul>
-  <div class="nav-actions">
-    <a href="dashboard.html" class="btn-ghost">📊 Tableau de bord</a>
-    <a href="paiement.html" class="btn-solid active">Acheter un lot</a>
-  </div>
-</nav>
+<div id="nav-placeholder" data-page="paiement.html"></div>
 
-<div class="page-content">
-  <div class="page-hero" style="padding-bottom:30px;">
-    <div class="breadcrumb"><a href="index.html">Accueil</a> / <a href="lots.html">Nos Lots</a> / Paiement</div>
-    <span class="section-label">Achat en ligne sécurisé</span>
-    <h1 class="section-title">Finaliser votre achat</h1>
-  </div>
-
-  <div class="pay-layout">
-    <div>
-      <div class="psteps">
-        <div class="pstep active" id="ps1"><span class="pstep-n">Étape 1</span>Informations</div>
-        <div class="pstep" id="ps2"><span class="pstep-n">Étape 2</span>Paiement</div>
-        <div class="pstep" id="ps3"><span class="pstep-n">Étape 3</span>Confirmation</div>
-      </div>
-
-      <!-- Étape 1 -->
-      <div id="step1">
-        <div class="form-section">
-          <h3>Informations personnelles</h3>
-          <div class="form-row">
-            <div class="form-group"><label>Prénom *</label><input type="text" placeholder="Votre prénom"/></div>
-            <div class="form-group"><label>Nom *</label><input type="text" placeholder="Votre nom"/></div>
-          </div>
-          <div class="form-row">
-            <div class="form-group"><label>Email *</label><input type="email" placeholder="email@exemple.com"/></div>
-            <div class="form-group"><label>Téléphone *</label><input type="tel" placeholder="+227 XX XX XX XX"/></div>
-          </div>
-          <div class="form-group"><label>Adresse</label><input type="text" placeholder="Quartier, Ville, Niger"/></div>
-          <div class="form-row">
-            <div class="form-group"><label>Numéro CNI *</label><input type="text" placeholder="Numéro CNI"/></div>
-            <div class="form-group"><label>Lot souhaité *</label>
-              <select>
-                <option>Lot Résidentiel Premium — 850 000 F</option>
-                <option>Lot Commercial Centre — 1 200 000 F</option>
-                <option>Lot Agricole Tahoua — 450 000 F</option>
-              </select>
-            </div>
-          </div>
-        </div>
-        <div class="form-section">
-          <h3>Mode de paiement</h3>
-          <div class="pay-methods">
-            <div class="pay-method selected" onclick="selectPay(this)"><div class="pm-icon">📱</div><div class="pm-name">Mobile Money</div></div>
-            <div class="pay-method" onclick="selectPay(this)"><div class="pm-icon">🏦</div><div class="pm-name">Virement bancaire</div></div>
-            <div class="pay-method" onclick="selectPay(this)"><div class="pm-icon">💳</div><div class="pm-name">Carte bancaire</div></div>
-            <div class="pay-method" onclick="selectPay(this)"><div class="pm-icon">🏢</div><div class="pm-name">En agence</div></div>
-          </div>
-          <div class="form-group"><label>Modalité</label>
-            <select>
-              <option>Paiement intégral (remise 5%)</option>
-              <option>6 mensualités</option>
-              <option>12 mensualités</option>
-              <option>24 mensualités</option>
-            </select>
-          </div>
-        </div>
-        <button class="btn-submit" onclick="nextStep()">Continuer →</button>
-      </div>
-
-      <!-- Étape 2 -->
-      <div id="step2" style="display:none;">
-        <div class="form-section">
-          <h3>Validation du paiement</h3>
-          <div style="background:var(--navy-light);border-radius:10px;padding:1.5rem;text-align:center;margin-bottom:1.5rem;">
-            <div style="font-size:2.5rem;margin-bottom:.5rem;">📱</div>
-            <div style="font-weight:700;margin-bottom:.4rem;">Paiement Mobile Money</div>
-            <div style="font-size:.88rem;color:var(--gray);">Composez <strong style="color:var(--navy);">*144*1*XXXXXX#</strong> pour valider votre paiement.</div>
-          </div>
-          <div class="form-group"><label>Code OTP reçu par SMS</label><input type="text" placeholder="Code de confirmation"/></div>
-          <div class="form-group"><label>Commentaire (optionnel)</label><textarea placeholder="Informations supplémentaires..."></textarea></div>
-        </div>
-        <div style="display:flex;gap:1rem;">
-          <button class="btn-secondary" style="flex:1;padding:.9rem;justify-content:center;" onclick="prevStep()">← Retour</button>
-          <button class="btn-submit" style="flex:2;" onclick="confirmStep()">Confirmer le paiement ✓</button>
-        </div>
-      </div>
-
-      <!-- Étape 3 -->
-      <div id="step3" style="display:none;">
-        <div class="confirm-box" style="display:block;">
-          <div class="confirm-icon">✅</div>
-          <h2 style="font-family:'Cormorant Garamond',serif;font-size:2rem;font-weight:700;margin-bottom:.75rem;">Paiement confirmé !</h2>
-          <p style="color:var(--gray);font-size:.95rem;line-height:1.7;max-width:420px;margin:0 auto 2rem;">Votre demande a été enregistrée avec succès. Vous recevrez un SMS de confirmation sous peu.</p>
-          <div style="background:var(--gray-light);border-radius:10px;padding:1.2rem;max-width:300px;margin:0 auto 2rem;">
-            <div style="font-size:.78rem;color:var(--gray);margin-bottom:.3rem;">Référence</div>
-            <div style="font-family:'Cormorant Garamond',serif;font-size:1.5rem;font-weight:700;color:var(--navy);">SNC-2025-04821</div>
-          </div>
-          <a href="index.html" class="btn-primary">← Retour à l'accueil</a>
-        </div>
-      </div>
-    </div>
-
-    <!-- Résumé commande -->
-    <div class="order-summary">
-      <div class="os-title">Récapitulatif</div>
-      <div class="os-lot">
-        <div class="os-icon">🏠</div>
-        <div><div class="os-name">Lot Résidentiel Premium</div><div class="os-sub">Niamey Nord — 300 m²</div></div>
-      </div>
-      <hr style="border:none;border-top:1px solid var(--border);margin:1rem 0;"/>
-      <div class="os-line"><span class="label">Prix du lot</span><span>850 000 F</span></div>
-      <div class="os-line"><span class="label">Frais de dossier</span><span>25 000 F</span></div>
-      <div class="os-line"><span class="label">Remise (5%)</span><span style="color:var(--navy);">- 42 500 F</span></div>
-      <div class="os-total"><span>Total</span><span class="os-total-val">832 500 F</span></div>
-      <div class="sec-badges">
-        <div class="sec-badge">🔒 Sécurisé</div>
-        <div class="sec-badge">✓ Certifié</div>
-        <div class="sec-badge">🏛️ Officiel</div>
-      </div>
-    </div>
-  </div>
-
-  <footer>
-    <div class="footer-grid">
-      <div class="footer-brand"><div class="fb-logo">SONICI <span>NIGER</span></div><p>Transactions 100% sécurisées.</p></div>
-      <div class="footer-col"><h4>Navigation</h4><ul><li><a href="index.html">Accueil</a></li><li><a href="lots.html">Nos lots</a></li><li><a href="contact.html">Contact</a></li></ul></div>
-      <div class="footer-col"><h4>Aide</h4><ul><li><a href="temoignages.html">FAQ</a></li><li><a href="contact.html">Support</a></li></ul></div>
-      <div class="footer-col"><h4>Contact</h4><ul><li><a href="tel:+22720000000">+227 20 XX XX XX</a></li></ul></div>
-    </div>
-    <div class="footer-bottom"><span>© 2025 SONICI NIGER</span><div class="fb-links"><a href="#">CGV</a><a href="#">Confidentialité</a></div></div>
-  </footer>
+<div class="page-hero">
+  <div class="section-tag" style="background:rgba(255,255,255,.15);color:white;border:1px solid rgba(255,255,255,.3)">Achat sécurisé en ligne</div>
+  <h1>Finaliser votre achat</h1>
+  <p>Suivez les 3 étapes pour acquérir votre terrain</p>
 </div>
+
+<div class="paiement-layout">
+  <!-- FORMULAIRE -->
+  <div>
+    <!-- STEPS NAV -->
+    <div class="steps-nav">
+      <div class="step-nav-item active" id="nav-step1"><div class="step-nav-num">1</div> Informations</div>
+      <div class="step-sep"></div>
+      <div class="step-nav-item" id="nav-step2"><div class="step-nav-num">2</div> Paiement</div>
+      <div class="step-sep"></div>
+      <div class="step-nav-item" id="nav-step3"><div class="step-nav-num">3</div> Confirmation</div>
+    </div>
+
+    <!-- STEP 1: INFOS -->
+    <div class="step-panel active" id="step1">
+      <div class="form-panel">
+        <h3>Informations personnelles</h3>
+        <div class="form-grid-2">
+          <div class="form-group"><label>Prénom *</label><input type="text" placeholder="Votre prénom"/></div>
+          <div class="form-group"><label>Nom *</label><input type="text" placeholder="Votre nom"/></div>
+        </div>
+        <div class="form-grid-2">
+          <div class="form-group"><label>Email *</label><input type="email" placeholder="email@exemple.com"/></div>
+          <div class="form-group"><label>Téléphone *</label><input type="tel" placeholder="+227 XX XX XX XX"/></div>
+        </div>
+        <div class="form-group"><label>Numéro CNI *</label><input type="text" placeholder="Numéro de votre carte nationale d'identité"/></div>
+        <div class="form-group"><label>Adresse</label><input type="text" placeholder="Votre adresse actuelle"/></div>
+        <div class="form-group">
+          <label>Lot souhaité *</label>
+          <select id="lot-select" onchange="updateRecap()">
+            <option value="">-- Choisissez un lot --</option>
+            <option value="300|500000">Lot Résidentiel 300 m² — 500 000 FCFA</option>
+            <option value="400|700000">Lot Commercial 400 m² — 700 000 FCFA</option>
+            <option value="500|900000">Lot Agricole 500 m² — 900 000 FCFA</option>
+            <option value="250|400000">Lot Résidentiel 250 m² — 400 000 FCFA</option>
+            <option value="170|300000">Lot Agricole 170 m² — 300 000 FCFA</option>
+          </select>
+        </div>
+        <div class="nav-btns">
+          <button class="btn btn-primary btn-block" onclick="goStep(2)">Continuer →</button>
+        </div>
+      </div>
+    </div>
+
+    <!-- STEP 2: PAIEMENT -->
+    <div class="step-panel" id="step2">
+      <div class="form-panel">
+        <h3>Mode de paiement</h3>
+        <div class="modes-grid">
+          <div class="mode-btn active" onclick="setMode(this)"><span class="mode-icon">📱</span><span class="mode-label">Mobile Money</span></div>
+          <div class="mode-btn" onclick="setMode(this)"><span class="mode-icon">🏦</span><span class="mode-label">Virement bancaire</span></div>
+          <div class="mode-btn" onclick="setMode(this)"><span class="mode-icon">💳</span><span class="mode-label">Carte bancaire</span></div>
+          <div class="mode-btn" onclick="setMode(this)"><span class="mode-icon">🏢</span><span class="mode-label">En agence</span></div>
+        </div>
+        <div class="form-group">
+          <label>Modalité de paiement</label>
+          <div class="modalite-grid">
+            <div class="modal-btn active" onclick="setModalite(this,'1')">Paiement intégral<br><small style="font-weight:400">Remise 5%</small></div>
+            <div class="modal-btn" onclick="setModalite(this,'6')">6 mensualités</div>
+            <div class="modal-btn" onclick="setModalite(this,'12')">12 mensualités</div>
+            <div class="modal-btn" onclick="setModalite(this,'24')">24 mensualités</div>
+          </div>
+        </div>
+        <div class="form-group" id="mobile-money-field">
+          <label>Numéro Mobile Money *</label>
+          <input type="tel" placeholder="+227 XX XX XX XX"/>
+          <small style="color:var(--texte3);font-size:12px;margin-top:4px;display:block">Un code OTP vous sera envoyé par SMS pour valider le paiement</small>
+        </div>
+        <div class="nav-btns">
+          <button class="btn btn-outline" onclick="goStep(1)">← Retour</button>
+          <button class="btn btn-primary" style="flex:1" onclick="goStep(3)">Confirmer le paiement ✓</button>
+        </div>
+      </div>
+    </div>
+
+    <!-- STEP 3: CONFIRMATION -->
+    <div class="step-panel" id="step3">
+      <div class="form-panel">
+        <div class="confirm-box">
+          <div class="confirm-icon">✅</div>
+          <h3>Paiement confirmé !</h3>
+          <p>Votre demande a été enregistrée avec succès.<br>Vous recevrez un SMS de confirmation sous peu.</p>
+          <div class="ref-box">
+            <div class="ref-label">Référence de votre achat</div>
+            <div class="ref-num" id="ref-num">MT-2025-XXXXX</div>
+          </div>
+          <div style="display:flex;gap:1rem;justify-content:center;flex-wrap:wrap;margin-top:1.5rem">
+            <a href="index.html" class="btn btn-outline">← Retour à l'accueil</a>
+            <a href="dashboard.html" class="btn btn-vert">Mon espace →</a>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- RÉCAP -->
+  <div class="recap">
+    <h3>Récapitulatif</h3>
+    <div class="recap-lot">
+      <div class="recap-icon">🏠</div>
+      <div><div class="recap-lot-name" id="recap-lot-name">Choisissez un lot</div><div class="recap-lot-meta" id="recap-lot-meta">—</div></div>
+    </div>
+    <div class="recap-line"><span class="recap-lbl">Prix du lot</span><span class="recap-val" id="recap-prix">—</span></div>
+    <div class="recap-line"><span class="recap-lbl">Frais de dossier</span><span class="recap-val">25 000 FCFA</span></div>
+    <div class="recap-line" id="recap-remise-line" style="display:none"><span class="recap-lbl">Remise (5%)</span><span class="recap-val" id="recap-remise" style="color:var(--vert)">—</span></div>
+    <div class="recap-total"><span>Total</span><span class="recap-val" id="recap-total">—</span></div>
+    <div class="securite-badges">
+      <span class="sec-badge">🔒 Sécurisé</span>
+      <span class="sec-badge">✓ Certifié</span>
+      <span class="sec-badge">🏛️ Officiel</span>
+    </div>
+  </div>
+</div>
+
+<div id="footer-placeholder"></div>
+<script src="shared.js"></script>
 <script>
-let step = 1;
-function nextStep() { goStep(step + 1); }
-function prevStep() { goStep(step - 1); }
-function confirmStep() { goStep(3); }
-function goStep(n) {
-  document.getElementById('step' + step).style.display = 'none';
-  step = n;
-  document.getElementById('step' + step).style.display = 'block';
-  for (let i = 1; i <= 3; i++) {
-    const el = document.getElementById('ps' + i);
-    el.className = 'pstep' + (i < step ? ' done' : i === step ? ' active' : '');
-  }
-  window.scrollTo({top:0,behavior:'smooth'});
+let currentStep=1, currentModalite='1', currentPrix=0, currentSurf=0;
+
+function goStep(n){
+  document.querySelectorAll('.step-panel').forEach((p,i)=>{p.classList.toggle('active',i===n-1);});
+  ['nav-step1','nav-step2','nav-step3'].forEach((id,i)=>{
+    const el=document.getElementById(id);
+    el.className='step-nav-item'+(i+1<n?' done':i+1===n?' active':'');
+  });
+  currentStep=n;
+  if(n===3){ document.getElementById('ref-num').textContent='MT-2025-'+Math.floor(10000+Math.random()*90000); }
 }
-function selectPay(el) {
-  document.querySelectorAll('.pay-method').forEach(m => m.classList.remove('selected'));
-  el.classList.add('selected');
+
+function setMode(el){ document.querySelectorAll('.mode-btn').forEach(b=>b.classList.remove('active')); el.classList.add('active'); }
+function setModalite(el,m){
+  document.querySelectorAll('.modal-btn').forEach(b=>b.classList.remove('active')); el.classList.add('active');
+  currentModalite=m;
+  document.getElementById('recap-remise-line').style.display=m==='1'?'flex':'none';
+  updateRecap();
+}
+
+function updateRecap(){
+  const sel=document.getElementById('lot-select').value;
+  if(!sel){document.getElementById('recap-lot-name').textContent='Choisissez un lot';document.getElementById('recap-total').textContent='—';return;}
+  const[surf,prix]=sel.split('|').map(Number);
+  currentPrix=prix; currentSurf=surf;
+  const remise=currentModalite==='1'?Math.round(prix*0.05):0;
+  const total=prix+25000-remise;
+  document.getElementById('recap-lot-name').textContent=`Lot ${surf} m²`;
+  document.getElementById('recap-lot-meta').textContent=`Surface : ${surf} m²`;
+  document.getElementById('recap-prix').textContent=prix.toLocaleString()+' FCFA';
+  document.getElementById('recap-remise').textContent='- '+remise.toLocaleString()+' FCFA';
+  document.getElementById('recap-total').textContent=total.toLocaleString()+' FCFA';
 }
 </script>
 </body>

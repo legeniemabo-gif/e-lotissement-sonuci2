@@ -3,134 +3,107 @@
 <head>
   <meta charset="UTF-8"/>
   <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
-  <title>SONICI NIGER — À propos</title>
+  <title>À propos — Mon Terrain</title>
   <link rel="stylesheet" href="style.css"/>
   <style>
-    .about-hero { background:linear-gradient(135deg,var(--navy-pale),var(--navy-light)); padding:70px 5vw 60px; text-align:center; border-bottom:1px solid var(--border); }
-    .breadcrumb { font-size:.82rem; color:var(--gray); margin-bottom:.8rem; }
-    .breadcrumb a { color:var(--navy); text-decoration:none; }
-    .section { padding:70px 5vw; }
-    .section-inner { max-width:1200px; margin:0 auto; }
-    .two-col { display:grid; grid-template-columns:1fr 1fr; gap:4rem; align-items:center; }
-    .two-col.rev { direction:rtl; }
-    .two-col.rev > * { direction:ltr; }
-    .about-text h2 { font-family:'Cormorant Garamond',serif; font-size:2rem; font-weight:700; margin-bottom:1rem; }
-    .about-text p { color:var(--gray); line-height:1.8; margin-bottom:1rem; font-size:.97rem; }
-    .value-grid { display:grid; grid-template-columns:1fr 1fr; gap:1rem; margin-top:1.5rem; }
-    .value-card { background:var(--gray-light); border-radius:8px; padding:1.1rem; border-left:3px solid var(--navy); }
-    .value-card h4 { font-size:.88rem; font-weight:700; margin-bottom:.3rem; }
-    .value-card p { font-size:.81rem; color:var(--gray); line-height:1.5; }
-    .stat-box { background:var(--navy); border-radius:16px; padding:2.5rem; display:flex; flex-direction:column; gap:1.5rem; }
-    .sv { text-align:center; }
-    .sv-n { font-family:'Cormorant Garamond',serif; font-size:2.2rem; font-weight:700; color:#a0c4f0; }
-    .sv-l { font-size:.85rem; color:rgba(255,255,255,.7); }
-    .sv-div { border:none; border-top:1px solid rgba(255,255,255,.15); }
-    .timeline { border-left:2px solid var(--border); padding-left:1.8rem; }
-    .tl-item { position:relative; padding-bottom:2rem; }
-    .tl-item:last-child { padding-bottom:0; }
-    .tl-dot { position:absolute; left:-2.3rem; top:4px; width:12px; height:12px; border-radius:50%; background:var(--navy); border:2px solid white; box-shadow:0 0 0 2px var(--navy); }
-    .tl-year { font-size:.78rem; font-weight:700; color:var(--navy); letter-spacing:1px; margin-bottom:.3rem; }
-    .tl-title { font-weight:600; font-size:.95rem; margin-bottom:.25rem; }
-    .tl-desc { font-size:.85rem; color:var(--gray); line-height:1.5; }
-    .team-grid { display:grid; grid-template-columns:repeat(4,1fr); gap:1.5rem; }
-    .team-card { text-align:center; }
-    .team-av { width:80px; height:80px; border-radius:50%; background:var(--navy-light); margin:0 auto 1rem; display:flex; align-items:center; justify-content:center; font-family:'Cormorant Garamond',serif; font-size:1.6rem; font-weight:700; color:var(--navy); border:3px solid var(--border); }
-    .team-name { font-weight:700; font-size:.95rem; margin-bottom:.2rem; }
-    .team-role { font-size:.8rem; color:var(--gray); }
-    @media(max-width:768px){ .two-col,.two-col.rev{ grid-template-columns:1fr; direction:ltr; } .value-grid{ grid-template-columns:1fr; } .team-grid{ grid-template-columns:1fr 1fr; } }
+    .page-hero { background: linear-gradient(135deg,#1B5E20,#2E7D32); padding: 4rem 2rem; color: white; text-align: center; }
+    .page-hero h1 { font-size: clamp(2rem,4vw,3rem); font-weight: 900; margin-bottom: .75rem; }
+    .page-hero p { opacity: .85; font-size: 16px; max-width: 540px; margin: 0 auto; line-height: 1.75; }
+
+    .about-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 4rem; align-items: center; }
+    .about-visual { background: linear-gradient(135deg,var(--vert-pale),#C8E6C9); border-radius: var(--radius-lg); padding: 3rem; text-align: center; }
+    .about-visual .big-num { font-size: 5rem; font-weight: 900; color: var(--vert); line-height: 1; }
+    .about-visual .big-label { font-size: 14px; color: var(--texte2); margin-top: .5rem; }
+    .about-stats { display: grid; grid-template-columns: 1fr 1fr; gap: 1rem; margin-top: 2rem; }
+    .about-stat { background: var(--blanc); border-radius: var(--radius); padding: 1rem; text-align: center; }
+    .about-stat-n { font-size: 1.5rem; font-weight: 900; color: var(--orange); }
+    .about-stat-l { font-size: 12px; color: var(--texte3); margin-top: 2px; }
+
+    .valeurs-grid { display: grid; grid-template-columns: repeat(auto-fit,minmax(220px,1fr)); gap: 1.5rem; margin-top: 2.5rem; }
+    .valeur-card { padding: 2rem; background: var(--gris-clair); border-radius: var(--radius-lg); }
+    .valeur-icon { font-size: 2rem; margin-bottom: 1rem; }
+    .valeur-card h4 { font-size: 16px; font-weight: 800; margin-bottom: .5rem; }
+    .valeur-card p { font-size: 14px; color: var(--texte2); line-height: 1.65; }
+
+    .equipe-grid { display: grid; grid-template-columns: repeat(auto-fit,minmax(200px,1fr)); gap: 1.5rem; margin-top: 2.5rem; }
+    .equipe-card { text-align: center; }
+    .equipe-avatar { width: 80px; height: 80px; border-radius: 50%; background: var(--vert-pale); color: var(--vert); font-size: 1.75rem; font-weight: 900; display: flex; align-items: center; justify-content: center; margin: 0 auto 1rem; }
+    .equipe-name { font-size: 16px; font-weight: 800; }
+    .equipe-role { font-size: 13px; color: var(--texte3); margin-top: 2px; }
+
+    @media(max-width:768px){ .about-grid { grid-template-columns: 1fr; } }
   </style>
 </head>
 <body>
-<nav class="navbar">
-  <a class="logo" href="index.html"><div class="logo-mark">S</div><div class="logo-text">SONICI <span>NIGER</span></div></a>
-  <ul class="nav-menu">
-    <li><a href="index.html">Accueil</a></li>
-    <li><a href="lots.html">Nos Lots</a></li>
-    <li><a href="about.html" class="active">À propos</a></li>
-    <li><a href="galerie.html">Galerie</a></li>
-    <li><a href="temoignages.html">Témoignages</a></li>
-    <li><a href="contact.html">Contact</a></li>
-  </ul>
-  <div class="nav-actions">
-    <a href="dashboard.html" class="btn-ghost">📊 Tableau de bord</a>
-    <a href="paiement.html" class="btn-solid">Acheter un lot</a>
-  </div>
-</nav>
+<div id="nav-placeholder" data-page="about.html"></div>
 
-<div class="page-content">
-  <div class="about-hero">
-    <div class="breadcrumb"><a href="index.html">Accueil</a> / À propos</div>
-    <span class="section-label">À propos de nous</span>
-    <h1 class="section-title">La SONICI NIGER, bâtisseur de l'avenir foncier</h1>
-    <p class="section-sub" style="margin:0 auto;">Depuis plus de 20 ans, nous facilitons l'accès à la propriété pour tous les citoyens nigériens avec transparence et professionnalisme.</p>
-  </div>
-
-  <section class="section">
-    <div class="section-inner">
-      <div class="two-col">
-        <div class="about-text">
-          <span class="section-label">Notre mission</span>
-          <h2>Rendre la propriété foncière accessible à tous</h2>
-          <p>La SONICI NIGER est un organisme public créé pour démocratiser l'accès à la propriété foncière au Niger. Notre mission est de fournir des lots légalement sécurisés à des prix accessibles.</p>
-          <p>Grâce à notre plateforme numérique, nous simplifions chaque étape du processus d'acquisition — du choix du lot jusqu'à la délivrance du titre foncier.</p>
-          <div class="value-grid">
-            <div class="value-card"><h4>🛡️ Sécurité</h4><p>Titres certifiés par l'État nigérien</p></div>
-            <div class="value-card"><h4>🤝 Transparence</h4><p>Prix fixes, sans frais cachés</p></div>
-            <div class="value-card"><h4>⚡ Rapidité</h4><p>Processus 100% en ligne</p></div>
-            <div class="value-card"><h4>💚 Accessibilité</h4><p>Paiement jusqu'à 24 mois</p></div>
-          </div>
-        </div>
-        <div class="stat-box">
-          <div class="sv"><div class="sv-n">+20 ans</div><div class="sv-l">d'expérience immobilière</div></div>
-          <hr class="sv-div"/>
-          <div class="sv"><div class="sv-n">8 régions</div><div class="sv-l">couvertes au Niger</div></div>
-          <hr class="sv-div"/>
-          <div class="sv"><div class="sv-n">15 000+</div><div class="sv-l">familles propriétaires</div></div>
-          <hr class="sv-div"/>
-          <div class="sv"><div class="sv-n">100%</div><div class="sv-l">des titres légaux</div></div>
-        </div>
-      </div>
-    </div>
-  </section>
-
-  <section class="section" style="background:var(--gray-light);padding-top:60px;padding-bottom:60px;">
-    <div class="section-inner">
-      <span class="section-label">Notre histoire</span>
-      <h2 class="section-title">Les grandes étapes</h2>
-      <div style="max-width:580px;">
-        <div class="timeline">
-          <div class="tl-item"><div class="tl-dot"></div><div class="tl-year">2002</div><div class="tl-title">Création de la SONICI NIGER</div><div class="tl-desc">Fondation par décret présidentiel pour gérer le patrimoine foncier public nigérien.</div></div>
-          <div class="tl-item"><div class="tl-dot"></div><div class="tl-year">2008</div><div class="tl-title">Extension nationale</div><div class="tl-desc">Ouverture des agences dans les 8 régions administratives du Niger.</div></div>
-          <div class="tl-item"><div class="tl-dot"></div><div class="tl-year">2015</div><div class="tl-title">5 000 lots attribués</div><div class="tl-desc">Franchissement du cap des 5 000 attributions foncières certifiées.</div></div>
-          <div class="tl-item"><div class="tl-dot"></div><div class="tl-year">2022</div><div class="tl-title">Plateforme numérique</div><div class="tl-desc">Lancement du site d'achat en ligne pour simplifier les démarches des citoyens.</div></div>
-          <div class="tl-item"><div class="tl-dot"></div><div class="tl-year">2025</div><div class="tl-title">15 000 familles propriétaires</div><div class="tl-desc">Cap historique franchi — 15 000 familles nigériennes devenues propriétaires.</div></div>
-        </div>
-      </div>
-    </div>
-  </section>
-
-  <section class="section">
-    <div class="section-inner">
-      <span class="section-label">Notre équipe</span>
-      <h2 class="section-title">La direction</h2>
-      <div class="team-grid">
-        <div class="team-card"><div class="team-av">DG</div><div class="team-name">Directeur Général</div><div class="team-role">SONICI NIGER</div></div>
-        <div class="team-card"><div class="team-av">DC</div><div class="team-name">Dir. Commercial</div><div class="team-role">Ventes & Lotissements</div></div>
-        <div class="team-card"><div class="team-av">DT</div><div class="team-name">Dir. Technique</div><div class="team-role">Aménagement foncier</div></div>
-        <div class="team-card"><div class="team-av">DJ</div><div class="team-name">Dir. Juridique</div><div class="team-role">Titres & Conformité</div></div>
-      </div>
-    </div>
-  </section>
-
-  <footer>
-    <div class="footer-grid">
-      <div class="footer-brand"><div class="fb-logo">SONICI <span>NIGER</span></div><p>Votre partenaire foncier de confiance depuis 2002.</p></div>
-      <div class="footer-col"><h4>Navigation</h4><ul><li><a href="index.html">Accueil</a></li><li><a href="lots.html">Nos lots</a></li><li><a href="galerie.html">Galerie</a></li><li><a href="contact.html">Contact</a></li></ul></div>
-      <div class="footer-col"><h4>Services</h4><ul><li><a href="paiement.html">Achat en ligne</a></li><li><a href="lots.html">Catalogue</a></li></ul></div>
-      <div class="footer-col"><h4>Contact</h4><ul><li><a href="tel:+22720000000">+227 20 XX XX XX</a></li><li><a href="mailto:contact@sonici-niger.ne">contact@sonici-niger.ne</a></li></ul></div>
-    </div>
-    <div class="footer-bottom"><span>© 2025 SONICI NIGER</span><div class="fb-links"><a href="#">CGV</a><a href="#">Confidentialité</a></div></div>
-  </footer>
+<div class="page-hero">
+  <div class="section-tag" style="background:rgba(255,255,255,.15);color:white;border:1px solid rgba(255,255,255,.3)">Notre histoire</div>
+  <h1>À propos de Mon Terrain</h1>
+  <p>Votre partenaire de confiance pour l'accès à la propriété foncière depuis plus de 20 ans.</p>
 </div>
+
+<!-- MISSION -->
+<section class="section" style="background:var(--blanc)">
+  <div class="section-inner">
+    <div class="about-grid">
+      <div>
+        <div class="section-tag">Notre mission</div>
+        <h2 class="section-title">Démocratiser l'accès à la propriété foncière</h2>
+        <p style="color:var(--texte2);font-size:16px;line-height:1.8;margin:1.25rem 0">Mon Terrain est une plateforme dédiée à rendre l'acquisition foncière simple, transparente et accessible à tous. Nous accompagnons chaque client, de la sélection du lot jusqu'à la délivrance du titre foncier officiel.</p>
+        <p style="color:var(--texte2);font-size:15px;line-height:1.8">Grâce à notre système 100% numérique, chaque étape est simplifiée et sécurisée — sans paperasse inutile, sans frais cachés, avec un accompagnement personnalisé.</p>
+      </div>
+      <div class="about-visual">
+        <div class="big-num">20+</div>
+        <div class="big-label">années d'expérience foncière</div>
+        <div class="about-stats">
+          <div class="about-stat"><div class="about-stat-n">2 500+</div><div class="about-stat-l">Lots vendus</div></div>
+          <div class="about-stat"><div class="about-stat-n">15 000+</div><div class="about-stat-l">Propriétaires</div></div>
+          <div class="about-stat"><div class="about-stat-n">8</div><div class="about-stat-l">Régions</div></div>
+          <div class="about-stat"><div class="about-stat-n">100%</div><div class="about-stat-l">Titres légaux</div></div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- VALEURS -->
+<section class="section" style="background:var(--gris-clair)">
+  <div class="section-inner">
+    <div class="section-tag">Nos valeurs</div>
+    <h2 class="section-title">Ce qui nous définit</h2>
+    <div class="valeurs-grid">
+      <div class="valeur-card"><div class="valeur-icon">🛡️</div><h4>Sécurité</h4><p>Tous nos titres fonciers sont certifiés et légalement reconnus. Votre investissement est protégé.</p></div>
+      <div class="valeur-card"><div class="valeur-icon">🤝</div><h4>Transparence</h4><p>Prix fixes, frais clairement affichés. Aucune surprise, aucun frais caché.</p></div>
+      <div class="valeur-card"><div class="valeur-icon">⚡</div><h4>Rapidité</h4><p>Processus entièrement en ligne. Validez votre achat depuis votre téléphone en quelques minutes.</p></div>
+      <div class="valeur-card"><div class="valeur-icon">💚</div><h4>Accessibilité</h4><p>Paiement jusqu'à 24 mois. Chaque famille mérite d'accéder à la propriété foncière.</p></div>
+    </div>
+  </div>
+</section>
+
+<!-- ÉQUIPE -->
+<section class="section" style="background:var(--blanc)">
+  <div class="section-inner">
+    <div class="section-tag">Notre équipe</div>
+    <h2 class="section-title">Des professionnels à votre service</h2>
+    <p class="section-sub">Une équipe expérimentée et dédiée à votre réussite.</p>
+    <div class="equipe-grid">
+      <div class="equipe-card"><div class="equipe-avatar">DM</div><div class="equipe-name">Directeur Général</div><div class="equipe-role">Direction & Stratégie</div></div>
+      <div class="equipe-card"><div class="equipe-avatar">RS</div><div class="equipe-name">Responsable Foncier</div><div class="equipe-role">Titres & Certification</div></div>
+      <div class="equipe-card"><div class="equipe-avatar">AK</div><div class="equipe-name">Conseiller Commercial</div><div class="equipe-role">Ventes & Accompagnement</div></div>
+      <div class="equipe-card"><div class="equipe-avatar">FM</div><div class="equipe-name">Responsable Juridique</div><div class="equipe-role">Droit foncier & Contrats</div></div>
+    </div>
+  </div>
+</section>
+
+<!-- CTA -->
+<section style="background:linear-gradient(135deg,#1B5E20,#2E7D32);padding:4rem 2rem;text-align:center;color:white">
+  <h2 style="color:white;font-size:2rem;margin-bottom:1rem">Prêt à devenir propriétaire ?</h2>
+  <p style="opacity:.85;margin-bottom:2rem;font-size:16px">Rejoignez des milliers de propriétaires satisfaits.</p>
+  <a href="carte.html" class="btn" style="background:var(--orange);color:white;font-size:15px;padding:14px 30px;border-radius:12px">Voir la carte des lots →</a>
+</section>
+
+<div id="footer-placeholder"></div>
+<script src="shared.js"></script>
 </body>
 </html>
