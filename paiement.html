@@ -1,0 +1,205 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>SONICI NIGER — Paiement</title>
+  <link rel="stylesheet" href="style.css"/>
+  <style>
+    .page-hero { background: linear-gradient(135deg,var(--navy-pale),var(--navy-light)); padding:50px 5vw 40px; border-bottom:1px solid var(--border); }
+    .breadcrumb { font-size:.82rem; color:var(--gray); margin-bottom:.8rem; }
+    .breadcrumb a { color:var(--navy); text-decoration:none; }
+    .pay-layout { display:grid; grid-template-columns:1fr 380px; gap:2.5rem; align-items:start; max-width:1200px; margin:0 auto; padding:50px 5vw; }
+    .psteps { display:flex; margin-bottom:2rem; }
+    .pstep { flex:1; text-align:center; padding:.8rem; font-size:.82rem; font-weight:600; border:1.5px solid var(--border); background:white; color:var(--gray); cursor:pointer; transition:all .2s; }
+    .pstep:first-child { border-radius:8px 0 0 8px; }
+    .pstep:last-child { border-radius:0 8px 8px 0; }
+    .pstep.done { background:var(--navy-light); color:var(--navy); border-color:var(--navy); }
+    .pstep.active { background:var(--navy); color:white; border-color:var(--navy); }
+    .pstep-n { display:block; font-size:.7rem; opacity:.7; margin-bottom:2px; }
+    .pay-methods { display:grid; grid-template-columns:1fr 1fr; gap:.75rem; margin-bottom:1rem; }
+    .pay-method { border:1.5px solid var(--border); border-radius:8px; padding:.9rem; cursor:pointer; transition:all .2s; text-align:center; }
+    .pay-method:hover, .pay-method.selected { border-color:var(--navy); background:var(--navy-light); }
+    .pm-icon { font-size:1.6rem; margin-bottom:.3rem; }
+    .pm-name { font-size:.82rem; font-weight:600; color:var(--black); }
+    .order-summary { background:var(--gray-light); border-radius:var(--radius); padding:1.8rem; position:sticky; top:88px; }
+    .os-title { font-family:'Cormorant Garamond',serif; font-size:1.15rem; font-weight:700; margin-bottom:1.5rem; }
+    .os-lot { background:white; border-radius:8px; padding:1rem; display:flex; gap:.75rem; align-items:center; margin-bottom:1.2rem; }
+    .os-icon { width:46px; height:46px; border-radius:8px; background:var(--navy-light); display:flex; align-items:center; justify-content:center; font-size:1.4rem; flex-shrink:0; }
+    .os-name { font-weight:600; font-size:.9rem; }
+    .os-sub { font-size:.78rem; color:var(--gray); }
+    .os-line { display:flex; justify-content:space-between; font-size:.88rem; margin-bottom:.55rem; }
+    .os-line .label { color:var(--gray); }
+    .os-total { display:flex; justify-content:space-between; font-weight:700; padding-top:.8rem; border-top:2px solid var(--border); margin-top:.5rem; }
+    .os-total-val { font-family:'Cormorant Garamond',serif; font-size:1.4rem; color:var(--navy); }
+    .sec-badges { display:flex; gap:.5rem; flex-wrap:wrap; margin-top:1.2rem; }
+    .sec-badge { background:white; border:1px solid var(--border); border-radius:6px; padding:.3rem .65rem; font-size:.72rem; color:var(--gray); }
+    .btn-submit { width:100%; padding:.9rem; background:var(--navy); color:white; border:none; border-radius:8px; font-family:'Outfit',sans-serif; font-size:.95rem; font-weight:600; cursor:pointer; transition:all .2s; }
+    .btn-submit:hover { background:var(--navy-deep); }
+    .confirm-box { text-align:center; padding:3rem 2rem; background:white; border:1px solid var(--border); border-radius:var(--radius); display:none; }
+    .confirm-icon { width:70px; height:70px; background:var(--navy-light); border-radius:50%; display:flex; align-items:center; justify-content:center; margin:0 auto 1.5rem; font-size:2rem; }
+    @media(max-width:900px){ .pay-layout{ grid-template-columns:1fr; } }
+    @media(max-width:480px){ .pay-methods{ grid-template-columns:1fr; } }
+  </style>
+</head>
+<body>
+<nav class="navbar">
+  <a class="logo" href="index.html"><div class="logo-mark">S</div><div class="logo-text">SONICI <span>NIGER</span></div></a>
+  <ul class="nav-menu">
+    <li><a href="index.html">Accueil</a></li>
+    <li><a href="lots.html">Nos Lots</a></li>
+    <li><a href="about.html">À propos</a></li>
+    <li><a href="galerie.html">Galerie</a></li>
+    <li><a href="temoignages.html">Témoignages</a></li>
+    <li><a href="contact.html">Contact</a></li>
+  </ul>
+  <div class="nav-actions">
+    <a href="dashboard.html" class="btn-ghost">📊 Tableau de bord</a>
+    <a href="paiement.html" class="btn-solid active">Acheter un lot</a>
+  </div>
+</nav>
+
+<div class="page-content">
+  <div class="page-hero" style="padding-bottom:30px;">
+    <div class="breadcrumb"><a href="index.html">Accueil</a> / <a href="lots.html">Nos Lots</a> / Paiement</div>
+    <span class="section-label">Achat en ligne sécurisé</span>
+    <h1 class="section-title">Finaliser votre achat</h1>
+  </div>
+
+  <div class="pay-layout">
+    <div>
+      <div class="psteps">
+        <div class="pstep active" id="ps1"><span class="pstep-n">Étape 1</span>Informations</div>
+        <div class="pstep" id="ps2"><span class="pstep-n">Étape 2</span>Paiement</div>
+        <div class="pstep" id="ps3"><span class="pstep-n">Étape 3</span>Confirmation</div>
+      </div>
+
+      <!-- Étape 1 -->
+      <div id="step1">
+        <div class="form-section">
+          <h3>Informations personnelles</h3>
+          <div class="form-row">
+            <div class="form-group"><label>Prénom *</label><input type="text" placeholder="Votre prénom"/></div>
+            <div class="form-group"><label>Nom *</label><input type="text" placeholder="Votre nom"/></div>
+          </div>
+          <div class="form-row">
+            <div class="form-group"><label>Email *</label><input type="email" placeholder="email@exemple.com"/></div>
+            <div class="form-group"><label>Téléphone *</label><input type="tel" placeholder="+227 XX XX XX XX"/></div>
+          </div>
+          <div class="form-group"><label>Adresse</label><input type="text" placeholder="Quartier, Ville, Niger"/></div>
+          <div class="form-row">
+            <div class="form-group"><label>Numéro CNI *</label><input type="text" placeholder="Numéro CNI"/></div>
+            <div class="form-group"><label>Lot souhaité *</label>
+              <select>
+                <option>Lot Résidentiel Premium — 850 000 F</option>
+                <option>Lot Commercial Centre — 1 200 000 F</option>
+                <option>Lot Agricole Tahoua — 450 000 F</option>
+              </select>
+            </div>
+          </div>
+        </div>
+        <div class="form-section">
+          <h3>Mode de paiement</h3>
+          <div class="pay-methods">
+            <div class="pay-method selected" onclick="selectPay(this)"><div class="pm-icon">📱</div><div class="pm-name">Mobile Money</div></div>
+            <div class="pay-method" onclick="selectPay(this)"><div class="pm-icon">🏦</div><div class="pm-name">Virement bancaire</div></div>
+            <div class="pay-method" onclick="selectPay(this)"><div class="pm-icon">💳</div><div class="pm-name">Carte bancaire</div></div>
+            <div class="pay-method" onclick="selectPay(this)"><div class="pm-icon">🏢</div><div class="pm-name">En agence</div></div>
+          </div>
+          <div class="form-group"><label>Modalité</label>
+            <select>
+              <option>Paiement intégral (remise 5%)</option>
+              <option>6 mensualités</option>
+              <option>12 mensualités</option>
+              <option>24 mensualités</option>
+            </select>
+          </div>
+        </div>
+        <button class="btn-submit" onclick="nextStep()">Continuer →</button>
+      </div>
+
+      <!-- Étape 2 -->
+      <div id="step2" style="display:none;">
+        <div class="form-section">
+          <h3>Validation du paiement</h3>
+          <div style="background:var(--navy-light);border-radius:10px;padding:1.5rem;text-align:center;margin-bottom:1.5rem;">
+            <div style="font-size:2.5rem;margin-bottom:.5rem;">📱</div>
+            <div style="font-weight:700;margin-bottom:.4rem;">Paiement Mobile Money</div>
+            <div style="font-size:.88rem;color:var(--gray);">Composez <strong style="color:var(--navy);">*144*1*XXXXXX#</strong> pour valider votre paiement.</div>
+          </div>
+          <div class="form-group"><label>Code OTP reçu par SMS</label><input type="text" placeholder="Code de confirmation"/></div>
+          <div class="form-group"><label>Commentaire (optionnel)</label><textarea placeholder="Informations supplémentaires..."></textarea></div>
+        </div>
+        <div style="display:flex;gap:1rem;">
+          <button class="btn-secondary" style="flex:1;padding:.9rem;justify-content:center;" onclick="prevStep()">← Retour</button>
+          <button class="btn-submit" style="flex:2;" onclick="confirmStep()">Confirmer le paiement ✓</button>
+        </div>
+      </div>
+
+      <!-- Étape 3 -->
+      <div id="step3" style="display:none;">
+        <div class="confirm-box" style="display:block;">
+          <div class="confirm-icon">✅</div>
+          <h2 style="font-family:'Cormorant Garamond',serif;font-size:2rem;font-weight:700;margin-bottom:.75rem;">Paiement confirmé !</h2>
+          <p style="color:var(--gray);font-size:.95rem;line-height:1.7;max-width:420px;margin:0 auto 2rem;">Votre demande a été enregistrée avec succès. Vous recevrez un SMS de confirmation sous peu.</p>
+          <div style="background:var(--gray-light);border-radius:10px;padding:1.2rem;max-width:300px;margin:0 auto 2rem;">
+            <div style="font-size:.78rem;color:var(--gray);margin-bottom:.3rem;">Référence</div>
+            <div style="font-family:'Cormorant Garamond',serif;font-size:1.5rem;font-weight:700;color:var(--navy);">SNC-2025-04821</div>
+          </div>
+          <a href="index.html" class="btn-primary">← Retour à l'accueil</a>
+        </div>
+      </div>
+    </div>
+
+    <!-- Résumé commande -->
+    <div class="order-summary">
+      <div class="os-title">Récapitulatif</div>
+      <div class="os-lot">
+        <div class="os-icon">🏠</div>
+        <div><div class="os-name">Lot Résidentiel Premium</div><div class="os-sub">Niamey Nord — 300 m²</div></div>
+      </div>
+      <hr style="border:none;border-top:1px solid var(--border);margin:1rem 0;"/>
+      <div class="os-line"><span class="label">Prix du lot</span><span>850 000 F</span></div>
+      <div class="os-line"><span class="label">Frais de dossier</span><span>25 000 F</span></div>
+      <div class="os-line"><span class="label">Remise (5%)</span><span style="color:var(--navy);">- 42 500 F</span></div>
+      <div class="os-total"><span>Total</span><span class="os-total-val">832 500 F</span></div>
+      <div class="sec-badges">
+        <div class="sec-badge">🔒 Sécurisé</div>
+        <div class="sec-badge">✓ Certifié</div>
+        <div class="sec-badge">🏛️ Officiel</div>
+      </div>
+    </div>
+  </div>
+
+  <footer>
+    <div class="footer-grid">
+      <div class="footer-brand"><div class="fb-logo">SONICI <span>NIGER</span></div><p>Transactions 100% sécurisées.</p></div>
+      <div class="footer-col"><h4>Navigation</h4><ul><li><a href="index.html">Accueil</a></li><li><a href="lots.html">Nos lots</a></li><li><a href="contact.html">Contact</a></li></ul></div>
+      <div class="footer-col"><h4>Aide</h4><ul><li><a href="temoignages.html">FAQ</a></li><li><a href="contact.html">Support</a></li></ul></div>
+      <div class="footer-col"><h4>Contact</h4><ul><li><a href="tel:+22720000000">+227 20 XX XX XX</a></li></ul></div>
+    </div>
+    <div class="footer-bottom"><span>© 2025 SONICI NIGER</span><div class="fb-links"><a href="#">CGV</a><a href="#">Confidentialité</a></div></div>
+  </footer>
+</div>
+<script>
+let step = 1;
+function nextStep() { goStep(step + 1); }
+function prevStep() { goStep(step - 1); }
+function confirmStep() { goStep(3); }
+function goStep(n) {
+  document.getElementById('step' + step).style.display = 'none';
+  step = n;
+  document.getElementById('step' + step).style.display = 'block';
+  for (let i = 1; i <= 3; i++) {
+    const el = document.getElementById('ps' + i);
+    el.className = 'pstep' + (i < step ? ' done' : i === step ? ' active' : '');
+  }
+  window.scrollTo({top:0,behavior:'smooth'});
+}
+function selectPay(el) {
+  document.querySelectorAll('.pay-method').forEach(m => m.classList.remove('selected'));
+  el.classList.add('selected');
+}
+</script>
+</body>
+</html>

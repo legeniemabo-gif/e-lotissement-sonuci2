@@ -1,0 +1,715 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>SONICI NIGER — Tableau de bord</title>
+  <link rel="stylesheet" href="style.css"/>
+  <style>
+    /* ── DASHBOARD LAYOUT ── */
+    .dash-layout {
+      display: grid;
+      grid-template-columns: 250px 1fr;
+      min-height: calc(100vh - 68px);
+    }
+
+    /* ── SIDEBAR ── */
+    .dash-sidebar {
+      background: var(--navy-deep);
+      padding: 2rem 0;
+      position: sticky;
+      top: 68px;
+      height: calc(100vh - 68px);
+      overflow-y: auto;
+    }
+    .dash-user {
+      display: flex; align-items: center; gap: .75rem;
+      padding: 0 1.5rem 1.8rem; border-bottom: 1px solid rgba(255,255,255,.1);
+      margin-bottom: 1.2rem;
+    }
+    .dash-avatar {
+      width: 42px; height: 42px; border-radius: 50%;
+      background: var(--navy-mid); color: white;
+      display: flex; align-items: center; justify-content: center;
+      font-weight: 700; font-size: 1rem; flex-shrink: 0;
+    }
+    .dash-uname { color: white; font-weight: 600; font-size: .9rem; }
+    .dash-urole { color: rgba(255,255,255,.5); font-size: .75rem; }
+
+    .dash-nav { list-style: none; }
+    .dash-nav-group {
+      font-size: .7rem; font-weight: 600; letter-spacing: 1.5px;
+      text-transform: uppercase; color: rgba(255,255,255,.35);
+      padding: 1.2rem 1.5rem .5rem;
+    }
+    .dash-nav li a {
+      display: flex; align-items: center; gap: .75rem;
+      padding: .65rem 1.5rem; color: rgba(255,255,255,.65);
+      text-decoration: none; font-size: .88rem; font-weight: 500;
+      transition: all .15s; border-left: 3px solid transparent;
+    }
+    .dash-nav li a:hover { color: white; background: rgba(255,255,255,.06); }
+    .dash-nav li a.active {
+      color: white; background: rgba(255,255,255,.1);
+      border-left-color: var(--gold);
+    }
+    .dash-nav li a .nav-icon { font-size: 1.1rem; width: 22px; text-align: center; }
+    .dash-nav li a .nav-badge {
+      margin-left: auto; background: var(--gold);
+      color: white; font-size: .68rem; font-weight: 700;
+      padding: .15rem .5rem; border-radius: 10px;
+    }
+
+    /* ── MAIN CONTENT ── */
+    .dash-main {
+      background: var(--navy-pale);
+      padding: 2rem 2.5rem;
+      overflow-y: auto;
+    }
+    .dash-header {
+      display: flex; justify-content: space-between;
+      align-items: center; margin-bottom: 2rem; flex-wrap: wrap; gap: 1rem;
+    }
+    .dash-header h1 {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 1.8rem; font-weight: 700; color: var(--black);
+    }
+    .dash-header-date {
+      font-size: .85rem; color: var(--gray);
+    }
+    .dash-actions { display: flex; gap: .75rem; }
+
+    /* ── KPI CARDS ── */
+    .kpi-grid {
+      display: grid; grid-template-columns: repeat(4, 1fr);
+      gap: 1.2rem; margin-bottom: 2rem;
+    }
+    .kpi-card {
+      background: white; border: 1px solid var(--border);
+      border-radius: var(--radius); padding: 1.5rem;
+      transition: all .2s; position: relative; overflow: hidden;
+    }
+    .kpi-card:hover { transform: translateY(-2px); box-shadow: var(--shadow); }
+    .kpi-card::after {
+      content: ''; position: absolute; top: 0; left: 0; right: 0;
+      height: 3px;
+    }
+    .kpi-card.navy::after { background: var(--navy); }
+    .kpi-card.gold::after { background: var(--gold); }
+    .kpi-card.green::after { background: #27ae60; }
+    .kpi-card.blue::after { background: #3498db; }
+    .kpi-icon {
+      width: 42px; height: 42px; border-radius: 10px;
+      display: flex; align-items: center; justify-content: center;
+      font-size: 1.2rem; margin-bottom: 1rem;
+    }
+    .kpi-icon.navy { background: var(--navy-light); }
+    .kpi-icon.gold { background: var(--gold-light); }
+    .kpi-icon.green { background: #e8f5e9; }
+    .kpi-icon.blue { background: #e3f2fd; }
+    .kpi-value {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 2rem; font-weight: 700; color: var(--black);
+      line-height: 1;
+    }
+    .kpi-label { font-size: .82rem; color: var(--gray); margin-top: .4rem; }
+    .kpi-trend {
+      display: inline-flex; align-items: center; gap: 3px;
+      font-size: .75rem; font-weight: 600; margin-top: .6rem;
+      padding: .2rem .5rem; border-radius: 4px;
+    }
+    .kpi-trend.up { color: #27ae60; background: #e8f5e9; }
+    .kpi-trend.down { color: #e74c3c; background: #fdeaea; }
+
+    /* ── ROW 2: CHART + RECENT ── */
+    .dash-row {
+      display: grid; grid-template-columns: 1.4fr 1fr;
+      gap: 1.2rem; margin-bottom: 2rem;
+    }
+    .dash-card {
+      background: white; border: 1px solid var(--border);
+      border-radius: var(--radius); padding: 1.5rem;
+    }
+    .dash-card-header {
+      display: flex; justify-content: space-between; align-items: center;
+      margin-bottom: 1.2rem; padding-bottom: .8rem;
+      border-bottom: 1px solid var(--border);
+    }
+    .dash-card-title {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 1.15rem; font-weight: 700; color: var(--black);
+    }
+    .dash-card-badge {
+      font-size: .72rem; font-weight: 600; color: var(--navy);
+      background: var(--navy-light); padding: .25rem .65rem;
+      border-radius: 12px;
+    }
+
+    /* ── BAR CHART ── */
+    .chart-bars {
+      display: flex; align-items: flex-end; gap: .6rem;
+      height: 200px; padding-top: 1rem;
+    }
+    .chart-col {
+      flex: 1; display: flex; flex-direction: column;
+      align-items: center; gap: .4rem; height: 100%;
+      justify-content: flex-end;
+    }
+    .chart-bar {
+      width: 100%; border-radius: 6px 6px 0 0;
+      transition: all .3s; cursor: pointer; position: relative;
+    }
+    .chart-bar:hover { opacity: .85; }
+    .chart-bar.navy { background: var(--navy); }
+    .chart-bar.gold { background: var(--gold); }
+    .chart-bar-val {
+      font-size: .7rem; font-weight: 600; color: var(--gray-dark);
+    }
+    .chart-label {
+      font-size: .72rem; color: var(--gray);
+      padding-top: .4rem; border-top: 1px solid var(--border);
+      width: 100%; text-align: center;
+    }
+
+    /* ── TRANSACTIONS TABLE ── */
+    .tx-list { list-style: none; }
+    .tx-item {
+      display: flex; align-items: center; gap: .75rem;
+      padding: .75rem 0; border-bottom: 1px solid var(--border);
+      transition: background .15s;
+    }
+    .tx-item:last-child { border-bottom: none; }
+    .tx-item:hover { background: var(--navy-pale); border-radius: 6px; padding-left: .5rem; }
+    .tx-icon {
+      width: 36px; height: 36px; border-radius: 8px;
+      display: flex; align-items: center; justify-content: center;
+      font-size: .95rem; flex-shrink: 0;
+    }
+    .tx-icon.success { background: #e8f5e9; }
+    .tx-icon.pending { background: #fff8e1; }
+    .tx-icon.failed { background: #fdeaea; }
+    .tx-info { flex: 1; }
+    .tx-name { font-size: .88rem; font-weight: 600; color: var(--black); }
+    .tx-desc { font-size: .75rem; color: var(--gray); }
+    .tx-amount { font-weight: 700; font-size: .9rem; color: var(--black); text-align: right; }
+    .tx-date { font-size: .72rem; color: var(--gray); text-align: right; }
+
+    /* ── INVENTORY TABLE ── */
+    .inv-table {
+      width: 100%; border-collapse: collapse;
+    }
+    .inv-table th {
+      text-align: left; font-size: .75rem; font-weight: 600;
+      letter-spacing: .5px; text-transform: uppercase;
+      color: var(--gray); padding: .75rem .5rem;
+      border-bottom: 2px solid var(--border);
+    }
+    .inv-table td {
+      padding: .85rem .5rem;
+      border-bottom: 1px solid var(--border);
+      font-size: .88rem; color: var(--black);
+    }
+    .inv-table tr:hover td { background: var(--navy-pale); }
+    .inv-status {
+      display: inline-flex; align-items: center; gap: 4px;
+      font-size: .78rem; font-weight: 600;
+      padding: .2rem .6rem; border-radius: 4px;
+    }
+    .inv-status.available { color: #27ae60; background: #e8f5e9; }
+    .inv-status.reserved { color: #f39c12; background: #fff8e1; }
+    .inv-status.sold { color: #e74c3c; background: #fdeaea; }
+    .inv-progress {
+      width: 100%; height: 6px; background: var(--border);
+      border-radius: 3px; overflow: hidden;
+    }
+    .inv-progress-fill {
+      height: 100%; border-radius: 3px; transition: width .3s;
+    }
+    .inv-progress-fill.high { background: #27ae60; }
+    .inv-progress-fill.mid { background: #f39c12; }
+    .inv-progress-fill.low { background: #e74c3c; }
+
+    /* ── QUICK ACTIONS ── */
+    .quick-grid {
+      display: grid; grid-template-columns: repeat(3, 1fr); gap: 1rem;
+    }
+    .quick-card {
+      background: white; border: 1px solid var(--border);
+      border-radius: var(--radius); padding: 1.5rem;
+      text-align: center; text-decoration: none; color: var(--black);
+      transition: all .2s; cursor: pointer;
+    }
+    .quick-card:hover { transform: translateY(-3px); box-shadow: var(--shadow); border-color: var(--navy); }
+    .quick-icon {
+      width: 48px; height: 48px; border-radius: 12px;
+      display: flex; align-items: center; justify-content: center;
+      font-size: 1.4rem; margin: 0 auto .8rem;
+    }
+    .quick-card h4 { font-size: .9rem; font-weight: 600; margin-bottom: .3rem; }
+    .quick-card p { font-size: .78rem; color: var(--gray); }
+
+    /* ── DONUT / PROGRESS RING ── */
+    .donut-wrap {
+      display: flex; align-items: center; gap: 1.5rem;
+      padding: 1rem 0;
+    }
+    .donut {
+      width: 120px; height: 120px; border-radius: 50%;
+      background: conic-gradient(
+        var(--navy) 0% 45%,
+        var(--gold) 45% 70%,
+        #27ae60 70% 85%,
+        var(--border) 85% 100%
+      );
+      position: relative; flex-shrink: 0;
+    }
+    .donut::after {
+      content: ''; position: absolute;
+      inset: 20px; border-radius: 50%;
+      background: white;
+    }
+    .donut-center {
+      position: absolute; inset: 0;
+      display: flex; flex-direction: column;
+      align-items: center; justify-content: center;
+      z-index: 1;
+    }
+    .donut-val {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 1.6rem; font-weight: 700; color: var(--black);
+    }
+    .donut-sub { font-size: .7rem; color: var(--gray); }
+    .donut-legend { list-style: none; }
+    .donut-legend li {
+      display: flex; align-items: center; gap: .5rem;
+      font-size: .82rem; color: var(--gray-dark);
+      margin-bottom: .5rem;
+    }
+    .donut-legend .dot {
+      width: 10px; height: 10px; border-radius: 3px; flex-shrink: 0;
+    }
+    .donut-legend .dot.navy { background: var(--navy); }
+    .donut-legend .dot.gold { background: var(--gold); }
+    .donut-legend .dot.green { background: #27ae60; }
+    .donut-legend .dot.gray { background: var(--border); }
+
+    /* ── RESPONSIVE ── */
+    @media (max-width: 1024px) {
+      .kpi-grid { grid-template-columns: repeat(2, 1fr); }
+      .dash-row { grid-template-columns: 1fr; }
+      .quick-grid { grid-template-columns: repeat(2, 1fr); }
+    }
+    @media (max-width: 768px) {
+      .dash-layout { grid-template-columns: 1fr; }
+      .dash-sidebar {
+        position: fixed; left: -260px; z-index: 999;
+        width: 250px; transition: left .3s;
+        top: 68px; height: calc(100vh - 68px);
+      }
+      .dash-sidebar.open { left: 0; }
+      .kpi-grid { grid-template-columns: 1fr; }
+      .dash-main { padding: 1.5rem 1rem; }
+      .quick-grid { grid-template-columns: 1fr; }
+      .menu-toggle { display: flex !important; }
+    }
+  </style>
+</head>
+<body>
+
+<!-- NAVBAR -->
+<nav class="navbar">
+  <a class="logo" href="index.html"><div class="logo-mark">S</div><div class="logo-text">SONICI <span>NIGER</span></div></a>
+  <ul class="nav-menu">
+    <li><a href="index.html">Accueil</a></li>
+    <li><a href="lots.html">Nos Lots</a></li>
+    <li><a href="about.html">À propos</a></li>
+    <li><a href="galerie.html">Galerie</a></li>
+    <li><a href="temoignages.html">Témoignages</a></li>
+    <li><a href="contact.html">Contact</a></li>
+  </ul>
+  <div class="nav-actions">
+    <a href="dashboard.html" class="btn-ghost" style="border-color:var(--gold);color:var(--gold);">📊 Tableau de bord</a>
+    <a href="paiement.html" class="btn-solid">Acheter un lot</a>
+  </div>
+</nav>
+
+<div class="page-content">
+  <div class="dash-layout">
+
+    <!-- ══ SIDEBAR ══ -->
+    <aside class="dash-sidebar">
+      <div class="dash-user">
+        <div class="dash-avatar">A</div>
+        <div>
+          <div class="dash-uname">Administrateur</div>
+          <div class="dash-urole">Gestionnaire</div>
+        </div>
+      </div>
+
+      <ul class="dash-nav">
+        <li class="dash-nav-group">Principal</li>
+        <li><a href="#" class="active"><span class="nav-icon">📊</span> Vue d'ensemble</a></li>
+        <li><a href="#lots-section"><span class="nav-icon">🏗️</span> Lots <span class="nav-badge">156</span></a></li>
+        <li><a href="#tx-section"><span class="nav-icon">💳</span> Transactions</a></li>
+
+        <li class="dash-nav-group">Gestion</li>
+        <li><a href="#"><span class="nav-icon">👥</span> Clients</a></li>
+        <li><a href="#"><span class="nav-icon">📄</span> Documents</a></li>
+        <li><a href="#"><span class="nav-icon">📅</span> Rendez-vous</a></li>
+
+        <li class="dash-nav-group">Paramètres</li>
+        <li><a href="#"><span class="nav-icon">⚙️</span> Configuration</a></li>
+        <li><a href="index.html"><span class="nav-icon">🌐</span> Voir le site</a></li>
+      </ul>
+    </aside>
+
+    <!-- ══ MAIN ══ -->
+    <main class="dash-main">
+
+      <!-- HEADER -->
+      <div class="dash-header">
+        <div>
+          <button class="btn-ghost menu-toggle" style="display:none;padding:.3rem .6rem;margin-bottom:.5rem;" onclick="document.querySelector('.dash-sidebar').classList.toggle('open')">☰ Menu</button>
+          <h1>Tableau de bord</h1>
+          <span class="dash-header-date" id="current-date"></span>
+        </div>
+        <div class="dash-actions">
+          <a href="lots.html" class="btn-secondary" style="padding:.5rem 1rem;font-size:.82rem;">+ Nouveau lot</a>
+          <a href="contact.html" class="btn-primary" style="padding:.5rem 1rem;font-size:.82rem;">Exporter les données</a>
+        </div>
+      </div>
+
+      <!-- KPI CARDS -->
+      <div class="kpi-grid anim d1">
+        <div class="kpi-card navy">
+          <div class="kpi-icon navy">🏘️</div>
+          <div class="kpi-value">156</div>
+          <div class="kpi-label">Total des lots</div>
+          <div class="kpi-trend up">↑ 12 nouveaux ce mois</div>
+        </div>
+        <div class="kpi-card gold">
+          <div class="kpi-icon gold">💰</div>
+          <div class="kpi-value">87,4M</div>
+          <div class="kpi-label">Revenus (FCFA)</div>
+          <div class="kpi-trend up">↑ +18% vs mois dernier</div>
+        </div>
+        <div class="kpi-card green">
+          <div class="kpi-icon green">✅</div>
+          <div class="kpi-value">89</div>
+          <div class="kpi-label">Lots vendus</div>
+          <div class="kpi-trend up">↑ 57% du stock</div>
+        </div>
+        <div class="kpi-card blue">
+          <div class="kpi-icon blue">👥</div>
+          <div class="kpi-value">342</div>
+          <div class="kpi-label">Clients actifs</div>
+          <div class="kpi-trend up">↑ +24 ce mois</div>
+        </div>
+      </div>
+
+      <!-- CHART + RECENT TX -->
+      <div class="dash-row anim d2" id="tx-section">
+        <!-- BAR CHART: VENTES MENSUELLES -->
+        <div class="dash-card">
+          <div class="dash-card-header">
+            <span class="dash-card-title">Ventes mensuelles</span>
+            <span class="dash-card-badge">2025</span>
+          </div>
+          <div class="chart-bars">
+            <div class="chart-col"><span class="chart-bar-val">5</span><div class="chart-bar navy" style="height:25%"></div><span class="chart-label">Jan</span></div>
+            <div class="chart-col"><span class="chart-bar-val">8</span><div class="chart-bar navy" style="height:40%"></div><span class="chart-label">Fév</span></div>
+            <div class="chart-col"><span class="chart-bar-val">12</span><div class="chart-bar navy" style="height:60%"></div><span class="chart-label">Mar</span></div>
+            <div class="chart-col"><span class="chart-bar-val">7</span><div class="chart-bar gold" style="height:35%"></div><span class="chart-label">Avr</span></div>
+            <div class="chart-col"><span class="chart-bar-val">15</span><div class="chart-bar navy" style="height:75%"></div><span class="chart-label">Mai</span></div>
+            <div class="chart-col"><span class="chart-bar-val">11</span><div class="chart-bar navy" style="height:55%"></div><span class="chart-label">Jun</span></div>
+            <div class="chart-col"><span class="chart-bar-val">9</span><div class="chart-bar gold" style="height:45%"></div><span class="chart-label">Jul</span></div>
+            <div class="chart-col"><span class="chart-bar-val">13</span><div class="chart-bar navy" style="height:65%"></div><span class="chart-label">Aoû</span></div>
+            <div class="chart-col"><span class="chart-bar-val">18</span><div class="chart-bar navy" style="height:90%"></div><span class="chart-label">Sep</span></div>
+            <div class="chart-col"><span class="chart-bar-val">20</span><div class="chart-bar navy" style="height:100%"></div><span class="chart-label">Oct</span></div>
+            <div class="chart-col"><span class="chart-bar-val">14</span><div class="chart-bar gold" style="height:70%"></div><span class="chart-label">Nov</span></div>
+            <div class="chart-col"><span class="chart-bar-val">10</span><div class="chart-bar navy" style="height:50%"></div><span class="chart-label">Déc</span></div>
+          </div>
+        </div>
+
+        <!-- RECENT TRANSACTIONS -->
+        <div class="dash-card">
+          <div class="dash-card-header">
+            <span class="dash-card-title">Dernières transactions</span>
+            <span class="dash-card-badge">5 récentes</span>
+          </div>
+          <ul class="tx-list">
+            <li class="tx-item">
+              <div class="tx-icon success">✅</div>
+              <div class="tx-info">
+                <div class="tx-name">Moussa Ibrahim</div>
+                <div class="tx-desc">Lot R-042 — Niamey Sud</div>
+              </div>
+              <div>
+                <div class="tx-amount">2 500 000 F</div>
+                <div class="tx-date">Aujourd'hui</div>
+              </div>
+            </li>
+            <li class="tx-item">
+              <div class="tx-icon success">✅</div>
+              <div class="tx-info">
+                <div class="tx-name">Fatima Abdou</div>
+                <div class="tx-desc">Lot C-018 — Maradi</div>
+              </div>
+              <div>
+                <div class="tx-amount">4 200 000 F</div>
+                <div class="tx-date">Hier</div>
+              </div>
+            </li>
+            <li class="tx-item">
+              <div class="tx-icon pending">⏳</div>
+              <div class="tx-info">
+                <div class="tx-name">Amadou Sani</div>
+                <div class="tx-desc">Lot R-087 — Zinder</div>
+              </div>
+              <div>
+                <div class="tx-amount">1 800 000 F</div>
+                <div class="tx-date">il y a 2j</div>
+              </div>
+            </li>
+            <li class="tx-item">
+              <div class="tx-icon success">✅</div>
+              <div class="tx-info">
+                <div class="tx-name">Halima Garba</div>
+                <div class="tx-desc">Lot A-011 — Tahoua</div>
+              </div>
+              <div>
+                <div class="tx-amount">950 000 F</div>
+                <div class="tx-date">il y a 3j</div>
+              </div>
+            </li>
+            <li class="tx-item">
+              <div class="tx-icon failed">❌</div>
+              <div class="tx-info">
+                <div class="tx-name">Ali Mahamadou</div>
+                <div class="tx-desc">Lot R-055 — Dosso</div>
+              </div>
+              <div>
+                <div class="tx-amount">3 100 000 F</div>
+                <div class="tx-date">il y a 4j</div>
+              </div>
+            </li>
+          </ul>
+        </div>
+      </div>
+
+      <!-- ROW 3: DONUT + QUICK ACTIONS -->
+      <div class="dash-row anim d3">
+        <!-- RÉPARTITION DES LOTS -->
+        <div class="dash-card">
+          <div class="dash-card-header">
+            <span class="dash-card-title">Répartition des lots</span>
+            <span class="dash-card-badge">Par statut</span>
+          </div>
+          <div class="donut-wrap">
+            <div class="donut">
+              <div class="donut-center">
+                <span class="donut-val">156</span>
+                <span class="donut-sub">Total</span>
+              </div>
+            </div>
+            <ul class="donut-legend">
+              <li><span class="dot navy"></span> Vendus — 70 (45%)</li>
+              <li><span class="dot gold"></span> Réservés — 39 (25%)</li>
+              <li><span class="dot green"></span> Disponibles — 24 (15%)</li>
+              <li><span class="dot gray"></span> En attente — 23 (15%)</li>
+            </ul>
+          </div>
+        </div>
+
+        <!-- ACTIONS RAPIDES -->
+        <div class="dash-card">
+          <div class="dash-card-header">
+            <span class="dash-card-title">Actions rapides</span>
+          </div>
+          <div class="quick-grid" style="grid-template-columns: repeat(2, 1fr);">
+            <a href="lots.html" class="quick-card">
+              <div class="quick-icon" style="background:var(--navy-light);">🏗️</div>
+              <h4>Ajouter un lot</h4>
+              <p>Créer une nouvelle parcelle</p>
+            </a>
+            <a href="contact.html" class="quick-card">
+              <div class="quick-icon" style="background:#e8f5e9;">👤</div>
+              <h4>Nouveau client</h4>
+              <p>Inscrire un acheteur</p>
+            </a>
+            <a href="paiement.html" class="quick-card">
+              <div class="quick-icon" style="background:var(--gold-light);">💳</div>
+              <h4>Paiement</h4>
+              <p>Enregistrer un versement</p>
+            </a>
+            <a href="#" class="quick-card">
+              <div class="quick-icon" style="background:#e3f2fd;">📋</div>
+              <h4>Rapport</h4>
+              <p>Générer un rapport PDF</p>
+            </a>
+          </div>
+        </div>
+      </div>
+
+      <!-- ROW 4: INVENTAIRE DES LOTS -->
+      <div class="dash-card anim d4" id="lots-section" style="margin-bottom:2rem;">
+        <div class="dash-card-header">
+          <span class="dash-card-title">Inventaire des lots</span>
+          <span class="dash-card-badge">Mise à jour récente</span>
+        </div>
+        <div style="overflow-x:auto;">
+          <table class="inv-table">
+            <thead>
+              <tr>
+                <th>Référence</th>
+                <th>Type</th>
+                <th>Localisation</th>
+                <th>Surface</th>
+                <th>Prix (FCFA)</th>
+                <th>Statut</th>
+                <th>Paiement</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td><strong>R-042</strong></td>
+                <td>Résidentiel</td>
+                <td>Niamey Sud</td>
+                <td>300 m²</td>
+                <td>2 500 000</td>
+                <td><span class="inv-status sold">● Vendu</span></td>
+                <td>
+                  <div class="inv-progress"><div class="inv-progress-fill high" style="width:100%"></div></div>
+                </td>
+              </tr>
+              <tr>
+                <td><strong>C-018</strong></td>
+                <td>Commercial</td>
+                <td>Maradi Centre</td>
+                <td>500 m²</td>
+                <td>4 200 000</td>
+                <td><span class="inv-status sold">● Vendu</span></td>
+                <td>
+                  <div class="inv-progress"><div class="inv-progress-fill high" style="width:100%"></div></div>
+                </td>
+              </tr>
+              <tr>
+                <td><strong>R-087</strong></td>
+                <td>Résidentiel</td>
+                <td>Zinder Nord</td>
+                <td>250 m²</td>
+                <td>1 800 000</td>
+                <td><span class="inv-status reserved">● Réservé</span></td>
+                <td>
+                  <div class="inv-progress"><div class="inv-progress-fill mid" style="width:60%"></div></div>
+                </td>
+              </tr>
+              <tr>
+                <td><strong>A-011</strong></td>
+                <td>Agricole</td>
+                <td>Tahoua</td>
+                <td>1 000 m²</td>
+                <td>950 000</td>
+                <td><span class="inv-status available">● Disponible</span></td>
+                <td>
+                  <div class="inv-progress"><div class="inv-progress-fill low" style="width:0%"></div></div>
+                </td>
+              </tr>
+              <tr>
+                <td><strong>R-055</strong></td>
+                <td>Résidentiel</td>
+                <td>Dosso</td>
+                <td>350 m²</td>
+                <td>3 100 000</td>
+                <td><span class="inv-status available">● Disponible</span></td>
+                <td>
+                  <div class="inv-progress"><div class="inv-progress-fill low" style="width:0%"></div></div>
+                </td>
+              </tr>
+              <tr>
+                <td><strong>C-029</strong></td>
+                <td>Commercial</td>
+                <td>Niamey Plateau</td>
+                <td>420 m²</td>
+                <td>5 600 000</td>
+                <td><span class="inv-status reserved">● Réservé</span></td>
+                <td>
+                  <div class="inv-progress"><div class="inv-progress-fill mid" style="width:45%"></div></div>
+                </td>
+              </tr>
+              <tr>
+                <td><strong>A-034</strong></td>
+                <td>Agricole</td>
+                <td>Agadez</td>
+                <td>2 000 m²</td>
+                <td>1 200 000</td>
+                <td><span class="inv-status available">● Disponible</span></td>
+                <td>
+                  <div class="inv-progress"><div class="inv-progress-fill low" style="width:0%"></div></div>
+                </td>
+              </tr>
+              <tr>
+                <td><strong>R-098</strong></td>
+                <td>Résidentiel</td>
+                <td>Niamey Koira Kano</td>
+                <td>280 m²</td>
+                <td>2 800 000</td>
+                <td><span class="inv-status sold">● Vendu</span></td>
+                <td>
+                  <div class="inv-progress"><div class="inv-progress-fill high" style="width:100%"></div></div>
+                </td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+
+      <!-- ROW 5: ACTIVITÉ RÉCENTE -->
+      <div class="dash-card anim d5" style="margin-bottom:2rem;">
+        <div class="dash-card-header">
+          <span class="dash-card-title">Activité récente</span>
+        </div>
+        <div style="display:flex;flex-direction:column;gap:.75rem;">
+          <div style="display:flex;align-items:flex-start;gap:.75rem;padding:.5rem 0;">
+            <div style="width:8px;height:8px;border-radius:50%;background:var(--navy);margin-top:6px;flex-shrink:0;"></div>
+            <div>
+              <div style="font-size:.88rem;font-weight:600;color:var(--black);">Vente confirmée — Lot R-042</div>
+              <div style="font-size:.78rem;color:var(--gray);">Moussa Ibrahim a finalisé le paiement complet · Aujourd'hui, 14h30</div>
+            </div>
+          </div>
+          <div style="display:flex;align-items:flex-start;gap:.75rem;padding:.5rem 0;">
+            <div style="width:8px;height:8px;border-radius:50%;background:var(--gold);margin-top:6px;flex-shrink:0;"></div>
+            <div>
+              <div style="font-size:.88rem;font-weight:600;color:var(--black);">Réservation — Lot C-029</div>
+              <div style="font-size:.78rem;color:var(--gray);">Nouveau client a réservé avec un acompte de 45% · Hier, 10h15</div>
+            </div>
+          </div>
+          <div style="display:flex;align-items:flex-start;gap:.75rem;padding:.5rem 0;">
+            <div style="width:8px;height:8px;border-radius:50%;background:#27ae60;margin-top:6px;flex-shrink:0;"></div>
+            <div>
+              <div style="font-size:.88rem;font-weight:600;color:var(--black);">3 nouveaux lots ajoutés</div>
+              <div style="font-size:.78rem;color:var(--gray);">Zone Niamey Sud — Lots R-097, R-098, R-099 · il y a 2 jours</div>
+            </div>
+          </div>
+          <div style="display:flex;align-items:flex-start;gap:.75rem;padding:.5rem 0;">
+            <div style="width:8px;height:8px;border-radius:50%;background:#e74c3c;margin-top:6px;flex-shrink:0;"></div>
+            <div>
+              <div style="font-size:.88rem;font-weight:600;color:var(--black);">Paiement échoué — Lot R-055</div>
+              <div style="font-size:.78rem;color:var(--gray);">Le virement bancaire de Ali Mahamadou a été rejeté · il y a 4 jours</div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+    </main>
+  </div>
+</div>
+
+<script>
+  // Afficher la date courante
+  const d = new Date();
+  const opts = { weekday: 'long', year: 'numeric', month: 'long', day: 'numeric' };
+  document.getElementById('current-date').textContent = d.toLocaleDateString('fr-FR', opts);
+</script>
+</body>
+</html>

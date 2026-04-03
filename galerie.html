@@ -1,0 +1,106 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>SONICI NIGER — Galerie</title>
+  <link rel="stylesheet" href="style.css"/>
+  <style>
+    .page-hero { background:linear-gradient(135deg,var(--navy-pale),var(--navy-light)); padding:60px 5vw 50px; text-align:center; border-bottom:1px solid var(--border); }
+    .breadcrumb { font-size:.82rem; color:var(--gray); margin-bottom:.8rem; }
+    .breadcrumb a { color:var(--navy); text-decoration:none; }
+    .section { padding:60px 5vw; }
+    .section-inner { max-width:1200px; margin:0 auto; }
+    .filter-bar { display:flex; gap:10px; flex-wrap:wrap; margin-bottom:2rem; }
+    .filter-btn { padding:.5rem 1.1rem; border-radius:20px; font-size:.85rem; font-weight:500; border:1.5px solid var(--border); background:white; color:var(--gray); cursor:pointer; transition:all .2s; font-family:'Outfit',sans-serif; }
+    .filter-btn.active, .filter-btn:hover { background:var(--navy); color:white; border-color:var(--navy); }
+    .gallery-grid { columns:3; gap:1.2rem; }
+    .gi { break-inside:avoid; margin-bottom:1.2rem; border-radius:10px; overflow:hidden; border:1px solid var(--border); cursor:pointer; transition:all .2s; position:relative; }
+    .gi:hover { transform:scale(1.01); box-shadow:var(--shadow-lg); }
+    .gi-img { display:flex; align-items:center; justify-content:center; font-size:3.5rem; }
+    .gi-img.tall { height:280px; }
+    .gi-img.med { height:220px; }
+    .gi-img.short { height:180px; }
+    .gi-img.c1 { background:linear-gradient(135deg,#e8eef8,#b0cce8); }
+    .gi-img.c2 { background:linear-gradient(135deg,#fdf6dc,#ede0a0); }
+    .gi-img.c3 { background:linear-gradient(135deg,#edf5e8,#c8e4be); }
+    .gi-info { padding:1rem 1.1rem; background:white; }
+    .gi-title { font-weight:600; font-size:.9rem; color:var(--black); }
+    .gi-sub { font-size:.78rem; color:var(--gray); margin-top:2px; }
+    .gi-overlay { position:absolute; inset:0; background:rgba(15,45,92,.85); display:flex; align-items:center; justify-content:center; opacity:0; transition:opacity .25s; flex-direction:column; gap:.5rem; border-radius:10px 10px 0 0; }
+    .gi:hover .gi-overlay { opacity:1; }
+    .gi-ov-text { color:white; font-weight:600; font-size:.9rem; }
+    .gi-ov-sub { color:rgba(255,255,255,.75); font-size:.78rem; }
+    @media(max-width:768px){ .gallery-grid{ columns:2; } }
+    @media(max-width:480px){ .gallery-grid{ columns:1; } }
+  </style>
+</head>
+<body>
+<nav class="navbar">
+  <a class="logo" href="index.html"><div class="logo-mark">S</div><div class="logo-text">SONICI <span>NIGER</span></div></a>
+  <ul class="nav-menu">
+    <li><a href="index.html">Accueil</a></li>
+    <li><a href="lots.html">Nos Lots</a></li>
+    <li><a href="about.html">À propos</a></li>
+    <li><a href="galerie.html" class="active">Galerie</a></li>
+    <li><a href="temoignages.html">Témoignages</a></li>
+    <li><a href="contact.html">Contact</a></li>
+  </ul>
+  <div class="nav-actions">
+    <a href="dashboard.html" class="btn-ghost">📊 Tableau de bord</a>
+    <a href="paiement.html" class="btn-solid">Acheter un lot</a>
+  </div>
+</nav>
+
+<div class="page-content">
+  <div class="page-hero">
+    <div class="breadcrumb"><a href="index.html">Accueil</a> / Galerie</div>
+    <span class="section-label">Nos réalisations</span>
+    <h1 class="section-title">Galerie photo</h1>
+    <p class="section-sub" style="margin:0 auto;">Découvrez les lots et projets aménagés par SONICI NIGER à travers tout le pays.</p>
+  </div>
+
+  <section class="section">
+    <div class="section-inner">
+      <div class="filter-bar">
+        <button class="filter-btn active">Tous</button>
+        <button class="filter-btn">Résidentiel</button>
+        <button class="filter-btn">Commercial</button>
+        <button class="filter-btn">Agricole</button>
+        <button class="filter-btn">Niamey</button>
+        <button class="filter-btn">Régions</button>
+      </div>
+      <div class="gallery-grid">
+        <div class="gi"><div class="gi-img tall c1">🏘️</div><div class="gi-overlay"><div class="gi-ov-text">Lotissement Niamey Nord</div><div class="gi-ov-sub">250 lots résidentiels</div></div><div class="gi-info"><div class="gi-title">Lotissement Niamey Nord</div><div class="gi-sub">Niamey · Résidentiel · 2023</div></div></div>
+        <div class="gi"><div class="gi-img short c2">🏢</div><div class="gi-overlay"><div class="gi-ov-text">Zone Commerciale Niamey</div><div class="gi-ov-sub">80 lots commerciaux</div></div><div class="gi-info"><div class="gi-title">Zone Commerciale Centre</div><div class="gi-sub">Niamey · Commercial · 2022</div></div></div>
+        <div class="gi"><div class="gi-img med c3">🌾</div><div class="gi-overlay"><div class="gi-ov-text">Périmètre Irrigué Tahoua</div><div class="gi-ov-sub">400 lots agricoles</div></div><div class="gi-info"><div class="gi-title">Périmètre Irrigué Tahoua</div><div class="gi-sub">Tahoua · Agricole · 2021</div></div></div>
+        <div class="gi"><div class="gi-img med c1">🏡</div><div class="gi-overlay"><div class="gi-ov-text">Résidentiel Maradi</div><div class="gi-ov-sub">180 lots familiaux</div></div><div class="gi-info"><div class="gi-title">Résidentiel Maradi</div><div class="gi-sub">Maradi · Résidentiel · 2024</div></div></div>
+        <div class="gi"><div class="gi-img tall c2">🏬</div><div class="gi-overlay"><div class="gi-ov-text">Centre Commercial Zinder</div><div class="gi-ov-sub">120 boutiques</div></div><div class="gi-info"><div class="gi-title">Centre Commercial Zinder</div><div class="gi-sub">Zinder · Commercial · 2023</div></div></div>
+        <div class="gi"><div class="gi-img short c3">🌱</div><div class="gi-overlay"><div class="gi-ov-text">Zone Agricole Dosso</div><div class="gi-ov-sub">300 hectares aménagés</div></div><div class="gi-info"><div class="gi-title">Zone Agricole Dosso</div><div class="gi-sub">Dosso · Agricole · 2022</div></div></div>
+        <div class="gi"><div class="gi-img short c1">🏗️</div><div class="gi-overlay"><div class="gi-ov-text">Chantier Agadez</div><div class="gi-ov-sub">En cours d'aménagement</div></div><div class="gi-info"><div class="gi-title">Nouveau Quartier Agadez</div><div class="gi-sub">Agadez · Résidentiel · 2025</div></div></div>
+        <div class="gi"><div class="gi-img med c2">🏛️</div><div class="gi-overlay"><div class="gi-ov-text">Lotissement Tillabéri</div><div class="gi-ov-sub">150 lots attribués</div></div><div class="gi-info"><div class="gi-title">Lotissement Tillabéri</div><div class="gi-sub">Tillabéri · Résidentiel · 2024</div></div></div>
+        <div class="gi"><div class="gi-img short c3">🌿</div><div class="gi-overlay"><div class="gi-ov-text">Ferme Communautaire Diffa</div><div class="gi-ov-sub">200 familles</div></div><div class="gi-info"><div class="gi-title">Ferme Communautaire Diffa</div><div class="gi-sub">Diffa · Agricole · 2023</div></div></div>
+      </div>
+    </div>
+  </section>
+
+  <footer>
+    <div class="footer-grid">
+      <div class="footer-brand"><div class="fb-logo">SONICI <span>NIGER</span></div><p>Des réalisations concrètes partout au Niger.</p></div>
+      <div class="footer-col"><h4>Navigation</h4><ul><li><a href="index.html">Accueil</a></li><li><a href="lots.html">Nos lots</a></li><li><a href="about.html">À propos</a></li><li><a href="contact.html">Contact</a></li></ul></div>
+      <div class="footer-col"><h4>Services</h4><ul><li><a href="paiement.html">Achat en ligne</a></li></ul></div>
+      <div class="footer-col"><h4>Contact</h4><ul><li><a href="tel:+22720000000">+227 20 XX XX XX</a></li><li><a href="mailto:contact@sonici-niger.ne">contact@sonici-niger.ne</a></li></ul></div>
+    </div>
+    <div class="footer-bottom"><span>© 2025 SONICI NIGER</span><div class="fb-links"><a href="#">CGV</a><a href="#">Confidentialité</a></div></div>
+  </footer>
+</div>
+<script>
+document.querySelectorAll('.filter-btn').forEach(btn => {
+  btn.addEventListener('click', function() {
+    document.querySelectorAll('.filter-btn').forEach(b => b.classList.remove('active'));
+    this.classList.add('active');
+  });
+});
+</script>
+</body>
+</html>

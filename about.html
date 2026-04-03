@@ -1,0 +1,136 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>SONICI NIGER — À propos</title>
+  <link rel="stylesheet" href="style.css"/>
+  <style>
+    .about-hero { background:linear-gradient(135deg,var(--navy-pale),var(--navy-light)); padding:70px 5vw 60px; text-align:center; border-bottom:1px solid var(--border); }
+    .breadcrumb { font-size:.82rem; color:var(--gray); margin-bottom:.8rem; }
+    .breadcrumb a { color:var(--navy); text-decoration:none; }
+    .section { padding:70px 5vw; }
+    .section-inner { max-width:1200px; margin:0 auto; }
+    .two-col { display:grid; grid-template-columns:1fr 1fr; gap:4rem; align-items:center; }
+    .two-col.rev { direction:rtl; }
+    .two-col.rev > * { direction:ltr; }
+    .about-text h2 { font-family:'Cormorant Garamond',serif; font-size:2rem; font-weight:700; margin-bottom:1rem; }
+    .about-text p { color:var(--gray); line-height:1.8; margin-bottom:1rem; font-size:.97rem; }
+    .value-grid { display:grid; grid-template-columns:1fr 1fr; gap:1rem; margin-top:1.5rem; }
+    .value-card { background:var(--gray-light); border-radius:8px; padding:1.1rem; border-left:3px solid var(--navy); }
+    .value-card h4 { font-size:.88rem; font-weight:700; margin-bottom:.3rem; }
+    .value-card p { font-size:.81rem; color:var(--gray); line-height:1.5; }
+    .stat-box { background:var(--navy); border-radius:16px; padding:2.5rem; display:flex; flex-direction:column; gap:1.5rem; }
+    .sv { text-align:center; }
+    .sv-n { font-family:'Cormorant Garamond',serif; font-size:2.2rem; font-weight:700; color:#a0c4f0; }
+    .sv-l { font-size:.85rem; color:rgba(255,255,255,.7); }
+    .sv-div { border:none; border-top:1px solid rgba(255,255,255,.15); }
+    .timeline { border-left:2px solid var(--border); padding-left:1.8rem; }
+    .tl-item { position:relative; padding-bottom:2rem; }
+    .tl-item:last-child { padding-bottom:0; }
+    .tl-dot { position:absolute; left:-2.3rem; top:4px; width:12px; height:12px; border-radius:50%; background:var(--navy); border:2px solid white; box-shadow:0 0 0 2px var(--navy); }
+    .tl-year { font-size:.78rem; font-weight:700; color:var(--navy); letter-spacing:1px; margin-bottom:.3rem; }
+    .tl-title { font-weight:600; font-size:.95rem; margin-bottom:.25rem; }
+    .tl-desc { font-size:.85rem; color:var(--gray); line-height:1.5; }
+    .team-grid { display:grid; grid-template-columns:repeat(4,1fr); gap:1.5rem; }
+    .team-card { text-align:center; }
+    .team-av { width:80px; height:80px; border-radius:50%; background:var(--navy-light); margin:0 auto 1rem; display:flex; align-items:center; justify-content:center; font-family:'Cormorant Garamond',serif; font-size:1.6rem; font-weight:700; color:var(--navy); border:3px solid var(--border); }
+    .team-name { font-weight:700; font-size:.95rem; margin-bottom:.2rem; }
+    .team-role { font-size:.8rem; color:var(--gray); }
+    @media(max-width:768px){ .two-col,.two-col.rev{ grid-template-columns:1fr; direction:ltr; } .value-grid{ grid-template-columns:1fr; } .team-grid{ grid-template-columns:1fr 1fr; } }
+  </style>
+</head>
+<body>
+<nav class="navbar">
+  <a class="logo" href="index.html"><div class="logo-mark">S</div><div class="logo-text">SONICI <span>NIGER</span></div></a>
+  <ul class="nav-menu">
+    <li><a href="index.html">Accueil</a></li>
+    <li><a href="lots.html">Nos Lots</a></li>
+    <li><a href="about.html" class="active">À propos</a></li>
+    <li><a href="galerie.html">Galerie</a></li>
+    <li><a href="temoignages.html">Témoignages</a></li>
+    <li><a href="contact.html">Contact</a></li>
+  </ul>
+  <div class="nav-actions">
+    <a href="dashboard.html" class="btn-ghost">📊 Tableau de bord</a>
+    <a href="paiement.html" class="btn-solid">Acheter un lot</a>
+  </div>
+</nav>
+
+<div class="page-content">
+  <div class="about-hero">
+    <div class="breadcrumb"><a href="index.html">Accueil</a> / À propos</div>
+    <span class="section-label">À propos de nous</span>
+    <h1 class="section-title">La SONICI NIGER, bâtisseur de l'avenir foncier</h1>
+    <p class="section-sub" style="margin:0 auto;">Depuis plus de 20 ans, nous facilitons l'accès à la propriété pour tous les citoyens nigériens avec transparence et professionnalisme.</p>
+  </div>
+
+  <section class="section">
+    <div class="section-inner">
+      <div class="two-col">
+        <div class="about-text">
+          <span class="section-label">Notre mission</span>
+          <h2>Rendre la propriété foncière accessible à tous</h2>
+          <p>La SONICI NIGER est un organisme public créé pour démocratiser l'accès à la propriété foncière au Niger. Notre mission est de fournir des lots légalement sécurisés à des prix accessibles.</p>
+          <p>Grâce à notre plateforme numérique, nous simplifions chaque étape du processus d'acquisition — du choix du lot jusqu'à la délivrance du titre foncier.</p>
+          <div class="value-grid">
+            <div class="value-card"><h4>🛡️ Sécurité</h4><p>Titres certifiés par l'État nigérien</p></div>
+            <div class="value-card"><h4>🤝 Transparence</h4><p>Prix fixes, sans frais cachés</p></div>
+            <div class="value-card"><h4>⚡ Rapidité</h4><p>Processus 100% en ligne</p></div>
+            <div class="value-card"><h4>💚 Accessibilité</h4><p>Paiement jusqu'à 24 mois</p></div>
+          </div>
+        </div>
+        <div class="stat-box">
+          <div class="sv"><div class="sv-n">+20 ans</div><div class="sv-l">d'expérience immobilière</div></div>
+          <hr class="sv-div"/>
+          <div class="sv"><div class="sv-n">8 régions</div><div class="sv-l">couvertes au Niger</div></div>
+          <hr class="sv-div"/>
+          <div class="sv"><div class="sv-n">15 000+</div><div class="sv-l">familles propriétaires</div></div>
+          <hr class="sv-div"/>
+          <div class="sv"><div class="sv-n">100%</div><div class="sv-l">des titres légaux</div></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="section" style="background:var(--gray-light);padding-top:60px;padding-bottom:60px;">
+    <div class="section-inner">
+      <span class="section-label">Notre histoire</span>
+      <h2 class="section-title">Les grandes étapes</h2>
+      <div style="max-width:580px;">
+        <div class="timeline">
+          <div class="tl-item"><div class="tl-dot"></div><div class="tl-year">2002</div><div class="tl-title">Création de la SONICI NIGER</div><div class="tl-desc">Fondation par décret présidentiel pour gérer le patrimoine foncier public nigérien.</div></div>
+          <div class="tl-item"><div class="tl-dot"></div><div class="tl-year">2008</div><div class="tl-title">Extension nationale</div><div class="tl-desc">Ouverture des agences dans les 8 régions administratives du Niger.</div></div>
+          <div class="tl-item"><div class="tl-dot"></div><div class="tl-year">2015</div><div class="tl-title">5 000 lots attribués</div><div class="tl-desc">Franchissement du cap des 5 000 attributions foncières certifiées.</div></div>
+          <div class="tl-item"><div class="tl-dot"></div><div class="tl-year">2022</div><div class="tl-title">Plateforme numérique</div><div class="tl-desc">Lancement du site d'achat en ligne pour simplifier les démarches des citoyens.</div></div>
+          <div class="tl-item"><div class="tl-dot"></div><div class="tl-year">2025</div><div class="tl-title">15 000 familles propriétaires</div><div class="tl-desc">Cap historique franchi — 15 000 familles nigériennes devenues propriétaires.</div></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="section-inner">
+      <span class="section-label">Notre équipe</span>
+      <h2 class="section-title">La direction</h2>
+      <div class="team-grid">
+        <div class="team-card"><div class="team-av">DG</div><div class="team-name">Directeur Général</div><div class="team-role">SONICI NIGER</div></div>
+        <div class="team-card"><div class="team-av">DC</div><div class="team-name">Dir. Commercial</div><div class="team-role">Ventes & Lotissements</div></div>
+        <div class="team-card"><div class="team-av">DT</div><div class="team-name">Dir. Technique</div><div class="team-role">Aménagement foncier</div></div>
+        <div class="team-card"><div class="team-av">DJ</div><div class="team-name">Dir. Juridique</div><div class="team-role">Titres & Conformité</div></div>
+      </div>
+    </div>
+  </section>
+
+  <footer>
+    <div class="footer-grid">
+      <div class="footer-brand"><div class="fb-logo">SONICI <span>NIGER</span></div><p>Votre partenaire foncier de confiance depuis 2002.</p></div>
+      <div class="footer-col"><h4>Navigation</h4><ul><li><a href="index.html">Accueil</a></li><li><a href="lots.html">Nos lots</a></li><li><a href="galerie.html">Galerie</a></li><li><a href="contact.html">Contact</a></li></ul></div>
+      <div class="footer-col"><h4>Services</h4><ul><li><a href="paiement.html">Achat en ligne</a></li><li><a href="lots.html">Catalogue</a></li></ul></div>
+      <div class="footer-col"><h4>Contact</h4><ul><li><a href="tel:+22720000000">+227 20 XX XX XX</a></li><li><a href="mailto:contact@sonici-niger.ne">contact@sonici-niger.ne</a></li></ul></div>
+    </div>
+    <div class="footer-bottom"><span>© 2025 SONICI NIGER</span><div class="fb-links"><a href="#">CGV</a><a href="#">Confidentialité</a></div></div>
+  </footer>
+</div>
+</body>
+</html>

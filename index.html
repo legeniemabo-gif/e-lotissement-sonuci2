@@ -1,0 +1,626 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>SONICI NIGER — Accueil</title>
+  <link rel="stylesheet" href="style.css"/>
+  <style>
+    /* ── HERO AVEC FILIGRANE ── */
+    .hero {
+      position: relative;
+      min-height: calc(100vh - 68px);
+      display: flex; align-items: center;
+      padding: 60px 5vw;
+      overflow: hidden;
+      background: #f8fafd;
+    }
+
+    /* Image de lotissement en filigrane SVG inline */
+    .hero-watermark {
+      position: absolute; inset: 0; z-index: 0;
+      display: flex; align-items: center; justify-content: flex-end;
+      pointer-events: none; overflow: hidden;
+    }
+    .hero-watermark svg {
+      width: 60%; height: 100%;
+      opacity: 0.055;
+    }
+
+    /* Overlay gradient sur le filigrane */
+    .hero-overlay {
+      position: absolute; inset: 0; z-index: 1;
+      background: linear-gradient(
+        105deg,
+        rgba(248,250,253,1) 40%,
+        rgba(248,250,253,0.85) 60%,
+        rgba(248,250,253,0.3) 100%
+      );
+    }
+
+    .hero-inner {
+      position: relative; z-index: 2;
+      max-width: 1200px; margin: 0 auto; width: 100%;
+      display: grid; grid-template-columns: 1fr 1fr; gap: 5rem; align-items: center;
+    }
+
+    .hero-tag {
+      display: inline-flex; align-items: center; gap: 6px;
+      background: var(--navy-light); color: var(--navy);
+      font-size: .78rem; font-weight: 600; letter-spacing: 1px;
+      text-transform: uppercase; padding: .35rem .9rem;
+      border-radius: 20px; margin-bottom: 1.5rem;
+    }
+    .hero h1 {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: clamp(2.4rem, 4.5vw, 3.8rem);
+      font-weight: 700; line-height: 1.12;
+      color: var(--black); margin-bottom: 1.4rem;
+    }
+    .hero h1 .accent { color: var(--navy); }
+    .hero-desc {
+      font-size: 1.05rem; color: var(--gray);
+      line-height: 1.75; max-width: 480px; margin-bottom: 2.2rem;
+    }
+    .hero-btns { display: flex; gap: 12px; flex-wrap: wrap; margin-bottom: 2.5rem; }
+    .hero-stats {
+      display: flex; gap: 2.5rem;
+      padding-top: 2rem; border-top: 1px solid var(--border);
+    }
+    .h-stat-num {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 1.8rem; font-weight: 700; color: var(--black);
+    }
+    .h-stat-label { font-size: .8rem; color: var(--gray); margin-top: 2px; }
+
+    /* Hero card */
+    .hero-card {
+      background: white; border: 1px solid var(--border);
+      border-radius: 16px; padding: 2rem; box-shadow: var(--shadow-lg);
+      animation: fadeUp .7s .4s ease both;
+    }
+    .hc-header {
+      display: flex; justify-content: space-between; align-items: center;
+      margin-bottom: 1.5rem; padding-bottom: 1rem; border-bottom: 1px solid var(--border);
+    }
+    .hc-title {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 1.1rem; font-weight: 700; color: var(--black);
+    }
+    .hc-live {
+      display: flex; align-items: center; gap: 5px;
+      background: var(--navy-light); color: var(--navy);
+      font-size: .72rem; font-weight: 600;
+      padding: .28rem .7rem; border-radius: 20px;
+    }
+    .hc-live::before {
+      content: ''; width: 7px; height: 7px; border-radius: 50%;
+      background: #27ae60; display: inline-block;
+      animation: pulse 1.5s infinite;
+    }
+    @keyframes pulse { 0%,100%{opacity:1} 50%{opacity:.4} }
+
+    .lot-row {
+      display: flex; justify-content: space-between; align-items: center;
+      padding: .9rem 0; border-bottom: 1px solid var(--border);
+      transition: background .15s; border-radius: 6px; cursor: pointer;
+    }
+    .lot-row:last-of-type { border-bottom: none; }
+    .lot-row:hover { background: var(--navy-pale); padding-left: .5rem; }
+    .lr-left { display: flex; align-items: center; gap: .75rem; }
+    .lr-icon {
+      width: 36px; height: 36px; border-radius: 8px;
+      display: flex; align-items: center; justify-content: center; font-size: 1rem;
+    }
+    .lr-icon.blue { background: var(--navy-light); }
+    .lr-icon.gold { background: var(--gold-light); }
+    .lr-icon.sage { background: #edf5e8; }
+    .lr-name { font-size: .9rem; font-weight: 600; color: var(--black); }
+    .lr-type { font-size: .75rem; color: var(--gray); }
+    .lr-price { font-size: .9rem; font-weight: 700; color: var(--navy); }
+
+    .hc-cta {
+      margin-top: 1.3rem;
+      display: flex; width: 100%;
+      background: var(--navy); color: white;
+      padding: .8rem; border-radius: 8px;
+      font-weight: 600; font-size: .9rem;
+      text-decoration: none; justify-content: center;
+      transition: all .2s;
+    }
+    .hc-cta:hover { background: var(--navy-deep); }
+
+    .hero-float {
+      position: absolute; bottom: -18px; right: -18px;
+      background: white; border: 1px solid var(--border);
+      border-radius: 12px; padding: .9rem 1.1rem;
+      box-shadow: var(--shadow-lg);
+      display: flex; align-items: center; gap: .75rem;
+    }
+    .hf-icon {
+      width: 38px; height: 38px; background: var(--navy);
+      border-radius: 8px; display: flex; align-items: center;
+      justify-content: center; color: white; font-size: 1rem;
+    }
+    .hf-num {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 1.3rem; font-weight: 700; color: var(--black);
+    }
+    .hf-label { font-size: .7rem; color: var(--gray); }
+
+    /* ── PROCESSUS ── */
+    .process { padding: 80px 5vw; background: var(--gray-light); }
+    .process-inner { max-width: 1200px; margin: 0 auto; }
+    .steps-grid { display: grid; grid-template-columns: repeat(4,1fr); gap: 0; }
+    .step-item {
+      text-align: center; padding: 2rem 1.5rem;
+      position: relative;
+    }
+    .step-item:not(:last-child)::after {
+      content: '→';
+      position: absolute; right: -6px; top: 50%; transform: translateY(-100%);
+      font-size: 1.2rem; color: var(--border);
+    }
+    .step-num {
+      width: 52px; height: 52px; background: var(--navy); border-radius: 50%;
+      display: flex; align-items: center; justify-content: center;
+      margin: 0 auto 1.2rem; color: white;
+      font-family: 'Cormorant Garamond', serif; font-size: 1.3rem; font-weight: 700;
+    }
+    .step-item h3 { font-weight: 700; font-size: .95rem; margin-bottom: .5rem; color: var(--black); }
+    .step-item p { font-size: .85rem; color: var(--gray); line-height: 1.6; }
+
+    /* ── POURQUOI ── */
+    .why { padding: 80px 5vw; background: white; }
+    .why-inner { max-width: 1200px; margin: 0 auto; }
+    .why-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 4rem; align-items: center; }
+    .why-text h2 {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 2.2rem; font-weight: 700; color: var(--black); margin-bottom: 1.2rem;
+    }
+    .why-text p { font-size: .97rem; color: var(--gray); line-height: 1.8; margin-bottom: 1rem; }
+    .why-cards { display: grid; grid-template-columns: 1fr 1fr; gap: 1rem; margin-top: 1.5rem; }
+    .why-card {
+      background: var(--gray-light); border-radius: 8px; padding: 1.1rem;
+      border-left: 3px solid var(--navy);
+    }
+    .why-card h4 { font-size: .88rem; font-weight: 700; color: var(--black); margin-bottom: .3rem; }
+    .why-card p { font-size: .81rem; color: var(--gray); line-height: 1.5; }
+    .why-visual {
+      background: var(--navy); border-radius: 16px; padding: 2.5rem;
+      display: flex; flex-direction: column; gap: 1.5rem;
+    }
+    .wv-stat { text-align: center; }
+    .wv-num {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 2.2rem; font-weight: 700; color: #a0c4f0;
+    }
+    .wv-label { font-size: .85rem; color: rgba(255,255,255,.7); margin-top: .2rem; }
+    .wv-divider { border: none; border-top: 1px solid rgba(255,255,255,.15); }
+
+    /* ── PAY MODES ── */
+    .pay-modes { padding: 60px 5vw; background: var(--gray-light); }
+    .pay-modes-inner { max-width: 1200px; margin: 0 auto; text-align: center; }
+    .pay-grid {
+      display: flex; justify-content: center; gap: 1.2rem;
+      flex-wrap: wrap; margin-top: 2.5rem;
+    }
+    .pay-item {
+      background: white; border: 1px solid var(--border);
+      border-radius: 10px; padding: 1.4rem 2rem; min-width: 140px;
+      transition: all .2s;
+    }
+    .pay-item:hover { border-color: var(--navy); box-shadow: var(--shadow); transform: translateY(-3px); }
+    .pay-icon { font-size: 2rem; margin-bottom: .5rem; }
+    .pay-name { font-weight: 600; font-size: .88rem; color: var(--black); }
+    .pay-sub { font-size: .76rem; color: var(--gray); margin-top: 2px; }
+
+    /* ── CTA BANNER ── */
+    .cta-banner { padding: 50px 5vw 80px; }
+    .cta-inner {
+      max-width: 1200px; margin: 0 auto;
+      background: var(--navy); border-radius: 16px;
+      padding: 3.5rem; display: flex;
+      justify-content: space-between; align-items: center;
+      gap: 2rem; flex-wrap: wrap;
+    }
+    .cta-text h2 {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 2rem; font-weight: 700; color: white; margin-bottom: .5rem;
+    }
+    .cta-text p { color: rgba(255,255,255,.75); font-size: 1rem; }
+    .cta-btns { display: flex; gap: 12px; flex-wrap: wrap; }
+    .cta-btn-white {
+      background: white; color: var(--navy);
+      padding: .8rem 1.8rem; border-radius: 8px;
+      font-weight: 700; text-decoration: none; font-size: .95rem; transition: all .2s;
+    }
+    .cta-btn-white:hover { background: var(--navy-light); }
+    .cta-btn-outline {
+      background: transparent; color: white;
+      padding: .8rem 1.8rem; border-radius: 8px;
+      font-weight: 600; text-decoration: none; font-size: .95rem;
+      border: 1.5px solid rgba(255,255,255,.5); transition: all .2s;
+    }
+    .cta-btn-outline:hover { border-color: white; }
+
+    /* ── RESPONSIVE ── */
+    @media (max-width: 1024px) {
+      .hero-inner { gap: 3rem; }
+    }
+    @media (max-width: 768px) {
+      .hero-inner, .why-grid { grid-template-columns: 1fr; }
+      .hero-card { display: none; }
+      .steps-grid { grid-template-columns: 1fr 1fr; }
+      .why-cards { grid-template-columns: 1fr; }
+      .cta-inner { flex-direction: column; text-align: center; }
+      .cta-btns { justify-content: center; }
+      .hero-stats { gap: 1.5rem; }
+    }
+    @media (max-width: 480px) {
+      .steps-grid { grid-template-columns: 1fr; }
+    }
+  </style>
+</head>
+<body>
+
+<!-- ══ NAVBAR ══ -->
+<nav class="navbar">
+  <a class="logo" href="index.html">
+    <div class="logo-mark">S</div>
+    <div class="logo-text">SONICI <span>NIGER</span></div>
+  </a>
+  <ul class="nav-menu">
+    <li><a href="index.html" class="active">Accueil</a></li>
+    <li><a href="lots.html">Nos Lots</a></li>
+    <li><a href="about.html">À propos</a></li>
+    <li><a href="galerie.html">Galerie</a></li>
+    <li><a href="temoignages.html">Témoignages</a></li>
+    <li><a href="contact.html">Contact</a></li>
+  </ul>
+  <div class="nav-actions">
+    <a href="dashboard.html" class="btn-ghost">📊 Tableau de bord</a>
+    <a href="paiement.html" class="btn-solid">Acheter un lot</a>
+  </div>
+</nav>
+
+<!-- ══ HERO ══ -->
+<div class="page-content">
+<section class="hero">
+  <!-- Filigrane lotissement SVG -->
+  <div class="hero-watermark">
+    <svg viewBox="0 0 900 700" xmlns="http://www.w3.org/2000/svg" preserveAspectRatio="xMidYMid slice">
+      <!-- Routes principales -->
+      <rect x="0" y="320" width="900" height="18" fill="#0f2d5c"/>
+      <rect x="420" y="0" width="18" height="700" fill="#0f2d5c"/>
+      <rect x="0" y="160" width="420" height="10" fill="#0f2d5c"/>
+      <rect x="438" y="160" width="462" height="10" fill="#0f2d5c"/>
+      <rect x="0" y="490" width="420" height="10" fill="#0f2d5c"/>
+      <rect x="438" y="490" width="462" height="10" fill="#0f2d5c"/>
+      <rect x="210" y="0" width="10" height="320" fill="#0f2d5c"/>
+      <rect x="630" y="0" width="10" height="320" fill="#0f2d5c"/>
+      <rect x="210" y="338" width="10" height="362" fill="#0f2d5c"/>
+      <rect x="630" y="338" width="10" height="362" fill="#0f2d5c"/>
+      <!-- Parcelles bloc 1 (haut-gauche) -->
+      <rect x="20" y="20" width="80" height="60" rx="3" fill="#0f2d5c"/>
+      <rect x="110" y="20" width="80" height="60" rx="3" fill="#0f2d5c"/>
+      <rect x="20" y="90" width="80" height="60" rx="3" fill="#0f2d5c"/>
+      <rect x="110" y="90" width="80" height="60" rx="3" fill="#0f2d5c"/>
+      <rect x="20" y="180" width="80" height="60" rx="3" fill="#0f2d5c"/>
+      <rect x="110" y="180" width="80" height="60" rx="3" fill="#0f2d5c"/>
+      <rect x="20" y="250" width="80" height="60" rx="3" fill="#0f2d5c"/>
+      <rect x="110" y="250" width="80" height="60" rx="3" fill="#0f2d5c"/>
+      <!-- Parcelles bloc 2 (haut-milieu) -->
+      <rect x="230" y="20" width="80" height="60" rx="3" fill="#0f2d5c"/>
+      <rect x="320" y="20" width="80" height="60" rx="3" fill="#0f2d5c"/>
+      <rect x="230" y="90" width="80" height="60" rx="3" fill="#0f2d5c"/>
+      <rect x="320" y="90" width="80" height="60" rx="3" fill="#0f2d5c"/>
+      <rect x="230" y="180" width="80" height="60" rx="3" fill="#0f2d5c"/>
+      <rect x="320" y="180" width="80" height="60" rx="3" fill="#0f2d5c"/>
+      <rect x="230" y="250" width="80" height="60" rx="3" fill="#0f2d5c"/>
+      <rect x="320" y="250" width="80" height="60" rx="3" fill="#0f2d5c"/>
+      <!-- Parcelles bloc 3 (haut-droit) -->
+      <rect x="450" y="20" width="80" height="60" rx="3" fill="#0f2d5c"/>
+      <rect x="540" y="20" width="80" height="60" rx="3" fill="#0f2d5c"/>
+      <rect x="450" y="90" width="80" height="60" rx="3" fill="#0f2d5c"/>
+      <rect x="540" y="90" width="80" height="60" rx="3" fill="#0f2d5c"/>
+      <rect x="450" y="180" width="80" height="60" rx="3" fill="#0f2d5c"/>
+      <rect x="540" y="180" width="80" height="60" rx="3" fill="#0f2d5c"/>
+      <rect x="450" y="250" width="80" height="60" rx="3" fill="#0f2d5c"/>
+      <rect x="540" y="250" width="80" height="60" rx="3" fill="#0f2d5c"/>
+      <!-- Parcelles bloc 4 (haut-extrême-droit) -->
+      <rect x="650" y="20" width="80" height="60" rx="3" fill="#0f2d5c"/>
+      <rect x="740" y="20" width="80" height="60" rx="3" fill="#0f2d5c"/>
+      <rect x="830" y="20" width="55" height="60" rx="3" fill="#0f2d5c"/>
+      <rect x="650" y="90" width="80" height="60" rx="3" fill="#0f2d5c"/>
+      <rect x="740" y="90" width="80" height="60" rx="3" fill="#0f2d5c"/>
+      <rect x="830" y="90" width="55" height="60" rx="3" fill="#0f2d5c"/>
+      <rect x="650" y="180" width="80" height="60" rx="3" fill="#0f2d5c"/>
+      <rect x="740" y="180" width="80" height="60" rx="3" fill="#0f2d5c"/>
+      <rect x="650" y="250" width="80" height="60" rx="3" fill="#0f2d5c"/>
+      <rect x="740" y="250" width="80" height="60" rx="3" fill="#0f2d5c"/>
+      <!-- Parcelles bas-gauche -->
+      <rect x="20" y="350" width="80" height="60" rx="3" fill="#0f2d5c"/>
+      <rect x="110" y="350" width="80" height="60" rx="3" fill="#0f2d5c"/>
+      <rect x="20" y="420" width="80" height="60" rx="3" fill="#0f2d5c"/>
+      <rect x="110" y="420" width="80" height="60" rx="3" fill="#0f2d5c"/>
+      <rect x="20" y="510" width="80" height="60" rx="3" fill="#0f2d5c"/>
+      <rect x="110" y="510" width="80" height="60" rx="3" fill="#0f2d5c"/>
+      <rect x="20" y="580" width="80" height="65" rx="3" fill="#0f2d5c"/>
+      <rect x="110" y="580" width="80" height="65" rx="3" fill="#0f2d5c"/>
+      <!-- Parcelles bas-milieu -->
+      <rect x="230" y="350" width="80" height="60" rx="3" fill="#0f2d5c"/>
+      <rect x="320" y="350" width="80" height="60" rx="3" fill="#0f2d5c"/>
+      <rect x="230" y="420" width="80" height="60" rx="3" fill="#0f2d5c"/>
+      <rect x="320" y="420" width="80" height="60" rx="3" fill="#0f2d5c"/>
+      <rect x="230" y="510" width="80" height="60" rx="3" fill="#0f2d5c"/>
+      <rect x="320" y="510" width="80" height="60" rx="3" fill="#0f2d5c"/>
+      <!-- Parcelles bas-droit -->
+      <rect x="450" y="350" width="80" height="60" rx="3" fill="#0f2d5c"/>
+      <rect x="540" y="350" width="80" height="60" rx="3" fill="#0f2d5c"/>
+      <rect x="450" y="420" width="80" height="60" rx="3" fill="#0f2d5c"/>
+      <rect x="540" y="420" width="80" height="60" rx="3" fill="#0f2d5c"/>
+      <rect x="450" y="510" width="80" height="60" rx="3" fill="#0f2d5c"/>
+      <rect x="540" y="510" width="80" height="60" rx="3" fill="#0f2d5c"/>
+      <rect x="450" y="580" width="80" height="65" rx="3" fill="#0f2d5c"/>
+      <rect x="540" y="580" width="80" height="65" rx="3" fill="#0f2d5c"/>
+      <!-- Parcelles bas-extrême-droit -->
+      <rect x="650" y="350" width="80" height="60" rx="3" fill="#0f2d5c"/>
+      <rect x="740" y="350" width="80" height="60" rx="3" fill="#0f2d5c"/>
+      <rect x="830" y="350" width="55" height="60" rx="3" fill="#0f2d5c"/>
+      <rect x="650" y="420" width="80" height="60" rx="3" fill="#0f2d5c"/>
+      <rect x="740" y="420" width="80" height="60" rx="3" fill="#0f2d5c"/>
+      <rect x="650" y="510" width="80" height="130" rx="3" fill="#0f2d5c"/>
+      <rect x="740" y="510" width="80" height="130" rx="3" fill="#0f2d5c"/>
+      <!-- Numéros parcelles symboliques -->
+      <text x="60" y="56" text-anchor="middle" font-size="11" fill="#0f2d5c" font-family="serif">A1</text>
+      <text x="150" y="56" text-anchor="middle" font-size="11" fill="#0f2d5c" font-family="serif">A2</text>
+      <text x="270" y="56" text-anchor="middle" font-size="11" fill="#0f2d5c" font-family="serif">B1</text>
+      <text x="360" y="56" text-anchor="middle" font-size="11" fill="#0f2d5c" font-family="serif">B2</text>
+      <text x="490" y="56" text-anchor="middle" font-size="11" fill="#0f2d5c" font-family="serif">C1</text>
+      <text x="580" y="56" text-anchor="middle" font-size="11" fill="#0f2d5c" font-family="serif">C2</text>
+      <text x="690" y="56" text-anchor="middle" font-size="11" fill="#0f2d5c" font-family="serif">D1</text>
+      <text x="780" y="56" text-anchor="middle" font-size="11" fill="#0f2d5c" font-family="serif">D2</text>
+      <!-- Boussole -->
+      <circle cx="840" cy="620" r="28" fill="none" stroke="#0f2d5c" stroke-width="2"/>
+      <polygon points="840,596 845,618 840,614 835,618" fill="#0f2d5c"/>
+      <polygon points="840,644 845,622 840,626 835,622" fill="#0f2d5c" opacity=".4"/>
+      <text x="840" y="594" text-anchor="middle" font-size="10" fill="#0f2d5c" font-family="serif" font-weight="bold">N</text>
+      <!-- Légende -->
+      <rect x="20" y="648" width="14" height="14" fill="#0f2d5c" rx="2"/>
+      <text x="40" y="659" font-size="11" fill="#0f2d5c" font-family="serif">Parcelles disponibles</text>
+      <text x="20" y="690" font-size="10" fill="#0f2d5c" font-family="serif" font-style="italic">Plan de lotissement — SONICI NIGER</text>
+    </svg>
+  </div>
+  <div class="hero-overlay"></div>
+
+  <!-- Contenu hero -->
+  <div class="hero-inner">
+    <div class="hero-content">
+      <div class="hero-tag anim d1">🇳🇪 Plateforme Officielle SONICI NIGER</div>
+      <h1 class="anim d2">Achetez votre lot foncier <span class="accent">en toute sécurité</span></h1>
+      <p class="hero-desc anim d3">La SONICI NIGER vous accompagne dans l'acquisition de votre terrain résidentiel, commercial ou agricole — simple, transparent et sécurisé.</p>
+      <div class="hero-btns anim d4">
+        <a href="lots.html" class="btn-primary">Voir les lots disponibles →</a>
+        <a href="about.html" class="btn-secondary">En savoir plus</a>
+      </div>
+      <div class="hero-stats anim d5">
+        <div><div class="h-stat-num">2 500+</div><div class="h-stat-label">Lots vendus</div></div>
+        <div><div class="h-stat-num">15 000+</div><div class="h-stat-label">Clients satisfaits</div></div>
+        <div><div class="h-stat-num">8</div><div class="h-stat-label">Régions couvertes</div></div>
+      </div>
+    </div>
+    <div style="position:relative;">
+      <div class="hero-card">
+        <div class="hc-header">
+          <span class="hc-title">Lots disponibles</span>
+          <span class="hc-live">En ligne</span>
+        </div>
+        <a href="lots.html" style="text-decoration:none;">
+          <div class="lot-row">
+            <div class="lr-left">
+              <div class="lr-icon blue">🏠</div>
+              <div><div class="lr-name">Lot Résidentiel</div><div class="lr-type">Zone Nord — 300 m²</div></div>
+            </div>
+            <div class="lr-price">850 000 F</div>
+          </div>
+        </a>
+        <a href="lots.html" style="text-decoration:none;">
+          <div class="lot-row">
+            <div class="lr-left">
+              <div class="lr-icon gold">🏢</div>
+              <div><div class="lr-name">Lot Commercial</div><div class="lr-type">Centre-ville — 500 m²</div></div>
+            </div>
+            <div class="lr-price">1 200 000 F</div>
+          </div>
+        </a>
+        <a href="lots.html" style="text-decoration:none;">
+          <div class="lot-row">
+            <div class="lr-left">
+              <div class="lr-icon sage">🌾</div>
+              <div><div class="lr-name">Lot Agricole</div><div class="lr-type">Périmètre irrig. — 1 000 m²</div></div>
+            </div>
+            <div class="lr-price">450 000 F</div>
+          </div>
+        </a>
+        <a href="lots.html" class="hc-cta">Voir tout le catalogue →</a>
+      </div>
+      <div class="hero-float">
+        <div class="hf-icon">✓</div>
+        <div><div class="hf-num">100%</div><div class="hf-label">Titres sécurisés</div></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ══ STRIP ══ -->
+<div class="strip">
+  <div class="strip-item"><div class="strip-num">2 500+</div><div class="strip-label">Lots vendus</div></div>
+  <div class="strip-item"><div class="strip-num">15 000+</div><div class="strip-label">Propriétaires</div></div>
+  <div class="strip-item"><div class="strip-num">8</div><div class="strip-label">Régions couvertes</div></div>
+  <div class="strip-item"><div class="strip-num">20 ans</div><div class="strip-label">D'expérience</div></div>
+</div>
+
+<!-- ══ PROCESSUS ══ -->
+<section class="process">
+  <div class="process-inner">
+    <span class="section-label">Comment ça marche</span>
+    <h2 class="section-title">Achetez votre lot en 4 étapes simples</h2>
+    <div class="steps-grid">
+      <div class="step-item">
+        <div class="step-num">1</div>
+        <h3>Choisissez votre lot</h3>
+        <p>Parcourez notre catalogue et sélectionnez le lot qui vous convient selon votre budget et votre région.</p>
+      </div>
+      <div class="step-item">
+        <div class="step-num">2</div>
+        <h3>Créez votre compte</h3>
+        <p>Inscrivez-vous avec votre CNI et vos coordonnées pour accéder à la plateforme sécurisée.</p>
+      </div>
+      <div class="step-item">
+        <div class="step-num">3</div>
+        <h3>Effectuez le paiement</h3>
+        <p>Payez via Mobile Money, virement bancaire, carte ou en agence SONICI près de chez vous.</p>
+      </div>
+      <div class="step-item">
+        <div class="step-num">4</div>
+        <h3>Recevez votre titre</h3>
+        <p>Obtenez votre titre foncier officiel certifié par l'État du Niger sous 30 à 60 jours.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ══ POURQUOI ══ -->
+<section class="why">
+  <div class="why-inner">
+    <div class="why-grid">
+      <div class="why-text">
+        <span class="section-label">Pourquoi nous choisir</span>
+        <h2>Votre partenaire foncier de confiance depuis 2002</h2>
+        <p>La SONICI NIGER est un organisme public créé pour démocratiser l'accès à la propriété foncière. Nous fournissons des lots légalement sécurisés à des prix accessibles pour toutes les familles nigériennes.</p>
+        <p>Grâce à notre plateforme numérique, chaque étape est simplifiée — du choix du lot jusqu'à la délivrance du titre foncier officiel.</p>
+        <div class="why-cards">
+          <div class="why-card"><h4>🛡️ Sécurité</h4><p>Titres certifiés par l'État</p></div>
+          <div class="why-card"><h4>🤝 Transparence</h4><p>Prix fixes, sans frais cachés</p></div>
+          <div class="why-card"><h4>⚡ Rapidité</h4><p>Processus 100% en ligne</p></div>
+          <div class="why-card"><h4>💚 Accessibilité</h4><p>Paiement jusqu'à 24 mois</p></div>
+        </div>
+      </div>
+      <div class="why-visual">
+        <div class="wv-stat"><div class="wv-num">+20 ans</div><div class="wv-label">d'expérience immobilière</div></div>
+        <hr class="wv-divider"/>
+        <div class="wv-stat"><div class="wv-num">8 régions</div><div class="wv-label">couvertes au Niger</div></div>
+        <hr class="wv-divider"/>
+        <div class="wv-stat"><div class="wv-num">15 000+</div><div class="wv-label">familles propriétaires</div></div>
+        <hr class="wv-divider"/>
+        <div class="wv-stat"><div class="wv-num">100%</div><div class="wv-label">des titres légaux et sécurisés</div></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ══ LOTS PREVIEW ══ -->
+<section style="padding:80px 5vw; background:var(--gray-light);">
+  <div style="max-width:1200px;margin:0 auto;">
+    <div class="section-header-row">
+      <div>
+        <span class="section-label">Catalogue</span>
+        <h2 class="section-title" style="margin-bottom:0;">Nos lots disponibles</h2>
+      </div>
+      <a href="lots.html" class="btn-primary">Voir tout le catalogue →</a>
+    </div>
+    <div class="lots-grid">
+      <div class="lot-card">
+        <div class="lc-image res"><span>🏠</span><span class="lc-badge popular">Populaire</span></div>
+        <div class="lc-body">
+          <div class="lc-type">Résidentiel</div>
+          <div class="lc-name">Lot Résidentiel Premium</div>
+          <div class="lc-specs"><span class="lc-spec">📐 300 m²</span><span class="lc-spec">📍 Niamey Nord</span></div>
+          <div class="lc-price-row"><div class="lc-price">850 000 <span>FCFA</span></div><a href="paiement.html" class="btn-card">Acquérir</a></div>
+        </div>
+      </div>
+      <div class="lot-card">
+        <div class="lc-image com"><span>🏢</span><span class="lc-badge popular">Populaire</span></div>
+        <div class="lc-body">
+          <div class="lc-type">Commercial</div>
+          <div class="lc-name">Lot Commercial Centre</div>
+          <div class="lc-specs"><span class="lc-spec">📐 500 m²</span><span class="lc-spec">📍 Niamey Centre</span></div>
+          <div class="lc-price-row"><div class="lc-price">1 200 000 <span>FCFA</span></div><a href="paiement.html" class="btn-card">Acquérir</a></div>
+        </div>
+      </div>
+      <div class="lot-card">
+        <div class="lc-image agr"><span>🌾</span><span class="lc-badge new">Nouveau</span></div>
+        <div class="lc-body">
+          <div class="lc-type">Agricole</div>
+          <div class="lc-name">Lot Agricole Tahoua</div>
+          <div class="lc-specs"><span class="lc-spec">📐 1 000 m²</span><span class="lc-spec">📍 Tahoua</span></div>
+          <div class="lc-price-row"><div class="lc-price">450 000 <span>FCFA</span></div><a href="paiement.html" class="btn-card">Acquérir</a></div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ══ TÉMOIGNAGES ══ -->
+<section style="padding:80px 5vw; background:white;">
+  <div style="max-width:1200px;margin:0 auto;">
+    <div class="section-header-row">
+      <div>
+        <span class="section-label">Avis clients</span>
+        <h2 class="section-title" style="margin-bottom:0;">Ce que disent nos clients</h2>
+      </div>
+      <a href="temoignages.html" class="btn-secondary">Voir tous les avis</a>
+    </div>
+    <div class="testi-grid">
+      <div class="testi-card"><div class="tc-stars">★★★★★</div><p class="tc-text">"Grâce à la SONICI, j'ai enfin pu acquérir mon terrain en paiement échelonné sur 12 mois. Le processus est simple et le personnel très professionnel."</p><div class="tc-author"><div class="tc-avatar">AM</div><div><div class="tc-name">Abdou Mahamadou</div><div class="tc-loc">Niamey</div><div class="tc-verified">✓ Achat vérifié</div></div></div></div>
+      <div class="testi-card"><div class="tc-stars">★★★★★</div><p class="tc-text">"J'ai acquis un lot commercial à Zinder. La SONICI m'a accompagnée de A à Z jusqu'au titre foncier. Service exemplaire !"</p><div class="tc-author"><div class="tc-avatar">FS</div><div><div class="tc-name">Fatouma Seydou</div><div class="tc-loc">Zinder</div><div class="tc-verified">✓ Achat vérifié</div></div></div></div>
+      <div class="testi-card"><div class="tc-stars">★★★★☆</div><p class="tc-text">"Service rapide et transparent. J'ai payé via Mobile Money et reçu confirmation en quelques heures. Mon titre est légalement reconnu."</p><div class="tc-author"><div class="tc-avatar">IB</div><div><div class="tc-name">Ibrahim Boubacar</div><div class="tc-loc">Maradi</div><div class="tc-verified">✓ Achat vérifié</div></div></div></div>
+    </div>
+  </div>
+</section>
+
+<!-- ══ PAIEMENT ══ -->
+<section class="pay-modes">
+  <div class="pay-modes-inner">
+    <span class="section-label">Paiement</span>
+    <h2 class="section-title">Modes de paiement acceptés</h2>
+    <div class="pay-grid">
+      <div class="pay-item"><div class="pay-icon">📱</div><div class="pay-name">Mobile Money</div><div class="pay-sub">Airtel · Zamani</div></div>
+      <div class="pay-item"><div class="pay-icon">🏦</div><div class="pay-name">Virement bancaire</div><div class="pay-sub">Toutes banques locales</div></div>
+      <div class="pay-item"><div class="pay-icon">💳</div><div class="pay-name">Carte bancaire</div><div class="pay-sub">Visa / Mastercard</div></div>
+      <div class="pay-item"><div class="pay-icon">🏢</div><div class="pay-name">En agence</div><div class="pay-sub">Cash en guichet</div></div>
+    </div>
+  </div>
+</section>
+
+<!-- ══ CTA ══ -->
+<section class="cta-banner">
+  <div class="cta-inner">
+    <div class="cta-text">
+      <h2>Prêt à acquérir votre terrain ?</h2>
+      <p>Rejoignez les 15 000 propriétaires qui font confiance à SONICI NIGER.</p>
+    </div>
+    <div class="cta-btns">
+      <a href="lots.html" class="cta-btn-white">Voir les lots</a>
+      <a href="contact.html" class="cta-btn-outline">Nous contacter</a>
+    </div>
+  </div>
+</section>
+
+<!-- ══ FOOTER ══ -->
+<footer>
+  <div class="footer-grid">
+    <div class="footer-brand"><div class="fb-logo">SONICI <span>NIGER</span></div><p>La Société Nigérienne de Construction et d'Immobilier, votre partenaire de confiance pour l'accès à la propriété foncière depuis 2002.</p></div>
+    <div class="footer-col"><h4>Navigation</h4><ul><li><a href="index.html">Accueil</a></li><li><a href="lots.html">Nos lots</a></li><li><a href="about.html">À propos</a></li><li><a href="galerie.html">Galerie</a></li><li><a href="temoignages.html">Témoignages</a></li><li><a href="contact.html">Contact</a></li></ul></div>
+    <div class="footer-col"><h4>Services</h4><ul><li><a href="paiement.html">Achat en ligne</a></li><li><a href="paiement.html">Paiement échelonné</a></li><li><a href="lots.html">Titre foncier</a></li></ul></div>
+    <div class="footer-col"><h4>Contact</h4><ul><li><a href="tel:+22720000000">+227 20 XX XX XX</a></li><li><a href="mailto:contact@sonici-niger.ne">contact@sonici-niger.ne</a></li><li><a href="#">Bd République, Niamey</a></li></ul></div>
+  </div>
+  <div class="footer-bottom">
+    <span>© 2025 SONICI NIGER — Tous droits réservés</span>
+    <div class="fb-links"><a href="#">Mentions légales</a><a href="#">CGV</a><a href="#">Confidentialité</a></div>
+  </div>
+</footer>
+</div><!-- end page-content -->
+</body>
+</html>

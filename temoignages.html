@@ -1,0 +1,117 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>SONICI NIGER — Témoignages</title>
+  <link rel="stylesheet" href="style.css"/>
+  <style>
+    .page-hero { background:linear-gradient(135deg,var(--navy-pale),var(--navy-light)); padding:60px 5vw 50px; text-align:center; border-bottom:1px solid var(--border); }
+    .breadcrumb { font-size:.82rem; color:var(--gray); margin-bottom:.8rem; }
+    .breadcrumb a { color:var(--navy); text-decoration:none; }
+    .section { padding:60px 5vw; }
+    .section-inner { max-width:1200px; margin:0 auto; }
+    .rating-box { background:var(--navy-light); border-radius:14px; padding:2.5rem; display:grid; grid-template-columns:200px 1fr; gap:3rem; align-items:center; margin-bottom:3rem; }
+    .rating-big { text-align:center; }
+    .rating-num { font-family:'Cormorant Garamond',serif; font-size:4rem; font-weight:700; color:var(--navy); }
+    .rating-stars { color:var(--gold); font-size:1.3rem; margin:.3rem 0; }
+    .rating-total { font-size:.82rem; color:var(--gray); }
+    .rbar { display:flex; align-items:center; gap:.75rem; margin-bottom:.5rem; }
+    .rbar-lbl { font-size:.82rem; color:var(--gray); width:40px; }
+    .rbar-track { flex:1; height:8px; background:var(--border); border-radius:4px; overflow:hidden; }
+    .rbar-fill { height:100%; background:var(--gold); border-radius:4px; }
+    .rbar-cnt { font-size:.78rem; color:var(--gray); width:28px; text-align:right; }
+    .faq-section { padding:60px 5vw; background:var(--gray-light); }
+    .faq-list { max-width:720px; margin:0 auto; }
+    .faq-item { background:white; border-radius:8px; margin-bottom:.75rem; border:1px solid var(--border); overflow:hidden; }
+    .faq-q { display:flex; justify-content:space-between; align-items:center; padding:1.1rem 1.3rem; cursor:pointer; font-weight:600; font-size:.95rem; color:var(--black); user-select:none; }
+    .faq-q:hover { background:var(--gray-light); }
+    .faq-chev { transition:transform .3s; color:var(--gray); font-size:.8rem; }
+    .faq-item.open .faq-chev { transform:rotate(180deg); }
+    .faq-a { display:none; padding:0 1.3rem 1.1rem; font-size:.9rem; color:var(--gray); line-height:1.7; }
+    .faq-item.open .faq-a { display:block; }
+    @media(max-width:768px){ .rating-box{ grid-template-columns:1fr; } .testi-grid{ grid-template-columns:1fr; } }
+  </style>
+</head>
+<body>
+<nav class="navbar">
+  <a class="logo" href="index.html"><div class="logo-mark">S</div><div class="logo-text">SONICI <span>NIGER</span></div></a>
+  <ul class="nav-menu">
+    <li><a href="index.html">Accueil</a></li>
+    <li><a href="lots.html">Nos Lots</a></li>
+    <li><a href="about.html">À propos</a></li>
+    <li><a href="galerie.html">Galerie</a></li>
+    <li><a href="temoignages.html" class="active">Témoignages</a></li>
+    <li><a href="contact.html">Contact</a></li>
+  </ul>
+  <div class="nav-actions">
+    <a href="dashboard.html" class="btn-ghost">📊 Tableau de bord</a>
+    <a href="paiement.html" class="btn-solid">Acheter un lot</a>
+  </div>
+</nav>
+
+<div class="page-content">
+  <div class="page-hero">
+    <div class="breadcrumb"><a href="index.html">Accueil</a> / Témoignages</div>
+    <span class="section-label">Avis clients</span>
+    <h1 class="section-title">Ce que disent nos clients</h1>
+    <p class="section-sub" style="margin:0 auto;">Des milliers de Nigériens nous font confiance pour leur projet foncier.</p>
+  </div>
+
+  <section class="section">
+    <div class="section-inner">
+      <div class="rating-box">
+        <div class="rating-big">
+          <div class="rating-num">4.8</div>
+          <div class="rating-stars">★★★★★</div>
+          <div class="rating-total">Basé sur 1 240 avis</div>
+        </div>
+        <div>
+          <div class="rbar"><span class="rbar-lbl">5 ★</span><div class="rbar-track"><div class="rbar-fill" style="width:78%"></div></div><span class="rbar-cnt">967</span></div>
+          <div class="rbar"><span class="rbar-lbl">4 ★</span><div class="rbar-track"><div class="rbar-fill" style="width:14%"></div></div><span class="rbar-cnt">174</span></div>
+          <div class="rbar"><span class="rbar-lbl">3 ★</span><div class="rbar-track"><div class="rbar-fill" style="width:5%"></div></div><span class="rbar-cnt">62</span></div>
+          <div class="rbar"><span class="rbar-lbl">2 ★</span><div class="rbar-track"><div class="rbar-fill" style="width:2%"></div></div><span class="rbar-cnt">25</span></div>
+          <div class="rbar"><span class="rbar-lbl">1 ★</span><div class="rbar-track"><div class="rbar-fill" style="width:1%"></div></div><span class="rbar-cnt">12</span></div>
+        </div>
+      </div>
+
+      <div class="testi-grid">
+        <div class="testi-card"><div class="tc-stars">★★★★★</div><p class="tc-text">"Grâce à la SONICI, j'ai enfin pu acquérir mon terrain résidentiel en paiement échelonné sur 12 mois. Le processus en ligne est simple et le personnel très professionnel."</p><div class="tc-author"><div class="tc-avatar">AM</div><div><div class="tc-name">Abdou Mahamadou</div><div class="tc-loc">Niamey</div><div class="tc-verified">✓ Achat vérifié</div></div></div></div>
+        <div class="testi-card"><div class="tc-stars">★★★★★</div><p class="tc-text">"J'ai acquis un lot commercial à Zinder. La SONICI m'a accompagnée de A à Z jusqu'à l'obtention du titre foncier. Service exemplaire !"</p><div class="tc-author"><div class="tc-avatar">FS</div><div><div class="tc-name">Fatouma Seydou</div><div class="tc-loc">Zinder</div><div class="tc-verified">✓ Achat vérifié</div></div></div></div>
+        <div class="testi-card"><div class="tc-stars">★★★★☆</div><p class="tc-text">"Service rapide et transparent. Paiement via Mobile Money et confirmation reçue en quelques heures. Mon titre est légalement reconnu."</p><div class="tc-author"><div class="tc-avatar">IB</div><div><div class="tc-name">Ibrahim Boubacar</div><div class="tc-loc">Maradi</div><div class="tc-verified">✓ Achat vérifié</div></div></div></div>
+        <div class="testi-card"><div class="tc-stars">★★★★★</div><p class="tc-text">"Excellent service ! Lot agricole à Tahoua obtenu facilement. Terres fertiles près du périmètre irrigué. Très satisfait de mon investissement."</p><div class="tc-author"><div class="tc-avatar">MH</div><div><div class="tc-name">Moussa Hamidou</div><div class="tc-loc">Tahoua</div><div class="tc-verified">✓ Achat vérifié</div></div></div></div>
+        <div class="testi-card"><div class="tc-stars">★★★★★</div><p class="tc-text">"La plateforme numérique est très intuitive. J'ai pu choisir, payer et suivre mon dossier depuis mon téléphone. Bravo à toute l'équipe SONICI !"</p><div class="tc-author"><div class="tc-avatar">AK</div><div><div class="tc-name">Amina Koumama</div><div class="tc-loc">Agadez</div><div class="tc-verified">✓ Achat vérifié</div></div></div></div>
+        <div class="testi-card"><div class="tc-stars">★★★★☆</div><p class="tc-text">"Je recommande la SONICI à toutes les familles qui souhaitent construire. Prix corrects, titres entièrement légaux et processus bien organisé."</p><div class="tc-author"><div class="tc-avatar">SN</div><div><div class="tc-name">Souleymane Niandou</div><div class="tc-loc">Dosso</div><div class="tc-verified">✓ Achat vérifié</div></div></div></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="faq-section">
+    <div class="section-inner" style="max-width:1200px;">
+      <span class="section-label">FAQ</span>
+      <h2 class="section-title">Questions fréquentes</h2>
+      <div class="faq-list">
+        <div class="faq-item"><div class="faq-q" onclick="toggleFaq(this)">Comment fonctionne le paiement en plusieurs fois ?<span class="faq-chev">▼</span></div><div class="faq-a">La SONICI propose des plans échelonnés sur 6, 12 ou 24 mois. Un acompte initial est requis, puis des mensualités automatiques selon le mode choisi.</div></div>
+        <div class="faq-item"><div class="faq-q" onclick="toggleFaq(this)">Le titre foncier est-il reconnu légalement ?<span class="faq-chev">▼</span></div><div class="faq-a">Oui, tous les titres SONICI sont officiellement reconnus par l'État du Niger, enregistrés aux services cadastraux compétents et ont pleine valeur légale.</div></div>
+        <div class="faq-item"><div class="faq-q" onclick="toggleFaq(this)">Quels documents sont nécessaires pour acheter un lot ?<span class="faq-chev">▼</span></div><div class="faq-a">Il vous faut une copie de votre CNI ou passeport, un justificatif de domicile récent, et un numéro de téléphone valide pour la confirmation SMS.</div></div>
+        <div class="faq-item"><div class="faq-q" onclick="toggleFaq(this)">Dans quelle région puis-je acheter un lot ?<span class="faq-chev">▼</span></div><div class="faq-a">La SONICI opère dans les 8 régions du Niger : Niamey, Agadez, Diffa, Dosso, Maradi, Tahoua, Tillabéri et Zinder.</div></div>
+        <div class="faq-item"><div class="faq-q" onclick="toggleFaq(this)">Combien de temps pour recevoir mon titre foncier ?<span class="faq-chev">▼</span></div><div class="faq-a">Après validation complète du paiement, le titre est délivré sous 30 à 60 jours ouvrables selon la région.</div></div>
+      </div>
+    </div>
+  </section>
+
+  <footer>
+    <div class="footer-grid">
+      <div class="footer-brand"><div class="fb-logo">SONICI <span>NIGER</span></div><p>La confiance de 15 000 familles nigériennes.</p></div>
+      <div class="footer-col"><h4>Navigation</h4><ul><li><a href="index.html">Accueil</a></li><li><a href="lots.html">Nos lots</a></li><li><a href="about.html">À propos</a></li><li><a href="contact.html">Contact</a></li></ul></div>
+      <div class="footer-col"><h4>Services</h4><ul><li><a href="paiement.html">Achat en ligne</a></li></ul></div>
+      <div class="footer-col"><h4>Contact</h4><ul><li><a href="tel:+22720000000">+227 20 XX XX XX</a></li><li><a href="mailto:contact@sonici-niger.ne">contact@sonici-niger.ne</a></li></ul></div>
+    </div>
+    <div class="footer-bottom"><span>© 2025 SONICI NIGER</span><div class="fb-links"><a href="#">CGV</a><a href="#">Confidentialité</a></div></div>
+  </footer>
+</div>
+<script>
+function toggleFaq(el) { el.parentElement.classList.toggle('open'); }
+</script>
+</body>
+</html>
